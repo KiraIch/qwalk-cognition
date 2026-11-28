@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-11-04T07:07:02+00:00",
-  "git_head": "9d6ec12d631ffc6ec55fac2ca742092f1fb25170",
-  "git_dirty": true,
+  "generated_utc": "2026-11-28T12:02:49+00:00",
+  "git_head": "ed2265cd6d80e714f7e1bed36c0302f8ec1c1257",
+  "git_dirty": false,
   "python": "3.13.13",
   "packages": {
     "numpy": "2.5.4",
