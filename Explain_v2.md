@@ -16,6 +16,7 @@
 > - E3：violin 的平穩機率 $\pi=d/2|E|=0.0455$；CRW 對 violin 沒有內部峰值，單調上升至此平穩值（見 §5.3 更新）。
 > - `base.yaml` 中**只有** `paths.*`、`walk.laziness`、`agjk.*` 會被程式讀取；`seed`、`walk.initial`、`walk.max_steps`、`walk.success_threshold`、`classical.*`、`quantum.*`、`noise.*` 都沒有被讀取（以 grep 確認）。各實驗的 `max_steps`、`seeds`、`measurement_probabilities` 來自 `experiments.yaml`。
 > - 以下函式不被 `experiments.py`／`plotting.py` 呼叫，只用於測試或保留：`interpolated_stationary`、`random_regular_graph`、`line_decision_graph`、`multi_branch_decision_graph`、`activation_curve`、`response_time`、`success_probability_with_measurement`、`area_under_curve`、`normalized_entropy`、`success_metrics`、`first_passage_time`、`hit_probability_curve`。
+> - 2026-11-04 已移除（removed 2026-11-04）：`is_reversible`、`area_under_curve`、`random_walk_laplacian`、`target_curve`、`interpolated_stationary`、`plot_curve`、`line_decision_graph`、`multi_branch_decision_graph`、`activation_curve`、`response_time`、`random_regular_graph`、`option_sets`；以下逐函式章節中對應段落僅保留為歷史說明。
 > - 論文第 6 節「complete graph and hypercube have Θ(N log N)-like」已改為「近線性（α≈1.06–1.07）」。
 
 ---
@@ -1258,7 +1259,7 @@ barbell $n=16$ independent 的最大比值 2.94 來自單一集合 $\{0,21,25,29
 **結果（[CSV] 核對 nominal 變體）**：
 
 - **古典、對稱圖**：`symmetric3` 在所有 $c$ 下，三個選項都是 $1/3$（`E4_robustness.csv` 中 `readout=classical`）。`symmetric4` 的古典 $p_{\text{uncoupled}}$ 恆為 0.5（兩個未耦合選項合計）。論文「古典在對稱圖上完全均勻」成立（在吸收讀出下）。
-- **量子偵測讀出，`symmetric3`**：$c=0\to2$ 時，未耦合選項 $p_0$ 從 0.3333 升到 0.4993；耦合的兩個選項各降到 0.2503。論文寫「$1/3\to0.499$」「耦合對 0.250 each」，一致。決策時間從 31.1 增至 44.0，論文「31–44」一致。
+- **量子偵測讀出，`symmetric3`**：$c=0\to2$ 時，未耦合選項 $p_0$ 從 0.3333 升到 0.4993；耦合的兩個選項各降到 0.2503。論文寫「$1/3\to0.499$」「耦合對 0.250 each」，一致。決策時間從 30.1 增至 43.0，論文「30–43」一致（2026-11-04 修正偵測讀出的一步位移後重跑）。
 - **量子隨機停止，`symmetric3`**：$p_0$ 在 $c=2$ 為 0.5798，論文「0.580」一致。
 - **量子偵測，`symmetric4`**：未耦合兩選項合計從 0.5000 到 0.6531，論文「0.500 到 0.653」一致。
 - **量子偵測，`asymmetric3`**：未耦合短分支從 0.3417 到 0.4705，論文「0.342 到 0.470」一致，且單調。
@@ -1267,7 +1268,7 @@ barbell $n=16$ independent 的最大比值 2.94 來自單一集合 $\{0,21,25,29
 - **舊讀出（first crossing）的不穩定性**：`quantum_threshold` 在 `symmetric3` 的 $p_{\text{uncoupled}}$ 依 $c$ 跳動：$c=0.75$ 時 0.8333（決策時間 351），$c=1$ 時 0.5185（時間 6），$c=2$ 時 0.9898（時間 39）。這正是「相位假象」的例子。
 - [論文、待確認] 穩健性 spread：偵測讀出的最大 spread 0.045、古典 0.065（論文以「最大」或「中位數」描述此數字，本次未重新計算，待以 `E4_robustness.json` 的 `spread_by_readout` 核對）；隨機停止的中位數 0.08、最大 0.26；舊讀出的中位數 0.44、最大 0.78。
 
-**代價（時間）**：偵測讀出的決策時間為 31–44 步，古典為 17–27 步（[CSV] nominal 核對：古典 17.0–26.7）。論文解釋：因為每步只有五分之一的機會被量測（$p=0.2$）。
+**代價（時間）**：偵測讀出的決策時間為 30–43 步，古典為 17–27 步（[CSV] nominal 核對：古典 17.0–26.7）。論文解釋：因為每步只有五分之一的機會被量測（$p=0.2$）。
 
 **圖怎麼看**：
 
@@ -1362,7 +1363,7 @@ barbell $n=16$ independent 的最大比值 2.94 來自單一集合 $\{0,21,25,29
 | `test_noise.py` | 7 | 基底系綜是機率分布、$p=1$ 讀出等於古典、$p=0$ 讀出等於純量子、有界、偵測 $p=0$ 等於純量子讀出、$p=1$ 偵測等於古典 first passage、偵測 $\ge$ 讀出 | E5 的遞迴正確性（最重要的測試之一） |
 | `test_experiments.py` | 1 | `walk_transition` 使用設定的 $\eta$ 且對角為 $\eta$ | 確保 lazy 入口正確 |
 
-目前合計 71 個測試（先前版本為 61，更舊的附錄寫 47，皆已過時）。以 `python -m pytest --collect-only -q` 確認（待確認：本次文件更新沒有重跑測試）。上方逐檔數量為舊版統計，未逐檔重算。
+目前合計 72 個測試（2026-11-04 新增 detection_option_curve 在 p=1 對古典的回歸測試；先前為 71、61、47，皆已過時）。2026-11-04 實測 72 passed。上方逐檔數量為舊版統計，未逐檔重算。
 
 ### 6.2 三個最關鍵的「交叉驗證」測試
 
@@ -1399,7 +1400,7 @@ cd Final/code
 python -m pytest -q
 ```
 
-預期：71 個測試（本次文件更新未重跑 pytest）。
+預期：72 個測試（2026-11-04 實測 72 passed）。
 
 ### 7.3 實驗（必須在 `code/` 下執行）
 

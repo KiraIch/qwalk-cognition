@@ -142,7 +142,7 @@ partial measurement／decoherence 如何侵蝕量子優勢？是否存在一個�
 |---|---|---|---|
 | **AGJK 2019**, *Quadratic speedup for finding marked vertices by quantum walks*（`1903.07493v1.pdf`） | QIS 核心 | Abstract、Sec. 1–2、Sec. 3（HT+ gap）、Sec. 4（兩個演算法） | 理論筆記、演算法 pseudocode、scaling 實驗 |
 | **Chen, Ferro & Sornette 2022**, *On the use of discrete-time quantum walks in decision theory*（PLoS ONE） | 橋樑：DTQW → evidence accumulation | Sec. 2–4、partial measurement/decoherence 段 | 認知映射的動機與測量模型 |
-| **Huang & Busemeyer 2022**, *A quantum walk framework for multialternative decision making*（ICCM） | 橋樑：多選項量子漫步 | 全部（只有 2 頁） | multi-alternative 的 Hamiltonian / stopping condition |
+| **Huang & Busemeyer 2022**, *A quantum walk framework for multialternative decision making*（ICCM） (now cited as a PsyArXiv preprint) | 橋樑：多選項量子漫步 | 全部（只有 2 頁） | multi-alternative 的 Hamiltonian / stopping condition |
 | **Pavone & Faro 2025**, *Modeling the Emergence of Insight via Quantum Interference on Semantic Graphs*（Mathematics） | 主要終點：CTQW on semantic graphs | Sec. 2–5、Sec. 8 | 語意圖實驗設計、CTQW vs CRW 指標、Colab/code |
 
 ### 3.2 背景與延伸（選讀）
@@ -852,7 +852,7 @@ A：它是 AGJK 定義的 extended hitting time，由 Markov chain 的特徵值/
 
 1. A. Ambainis, A. Gilyén, S. Jeffery, M. Kokainis, “Quadratic speedup for finding marked vertices by quantum walks,” arXiv:1903.07493 (2019).
 2. M. Chen, G. M. Ferro, D. Sornette, “On the use of discrete-time quantum walks in decision theory,” *PLoS ONE* 17(8), e0273551 (2022). DOI: 10.1371/journal.pone.0273551.
-3. J. Huang, J. R. Busemeyer, “A quantum walk framework for multialternative decision making,” ICCM 2022. DOI: 10.31234/osf.io/hmv4a.
+3. J. Huang, J. R. Busemeyer, “A quantum walk framework for multialternative decision making,” ICCM 2022 (now cited as a PsyArXiv preprint). DOI: 10.31234/osf.io/hmv4a.
 4. A. Pavone, S. Faro, “Modeling the Emergence of Insight via Quantum Interference on Semantic Graphs,” *Mathematics* 13(19), 3171 (2025). DOI: 10.3390/math13193171.
 
 ### 12.2 背景與延伸

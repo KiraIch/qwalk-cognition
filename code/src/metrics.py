@@ -30,11 +30,14 @@ def power_law_fit(x: Sequence[float], y: Sequence[float]) -> dict[str, float]:
         raise ValueError("x and y must be one-dimensional and of equal length")
     if np.any(x <= 0.0) or np.any(y <= 0.0):
         raise ValueError("x and y must be positive")
+    if x.size < 2 or np.ptp(np.log(x)) == 0.0:
+        raise ValueError("power-law fit needs at least two distinct x values")
     slope, intercept = np.polyfit(np.log(x), np.log(y), 1)
     predicted = slope * np.log(x) + intercept
     residual = np.log(y) - predicted
     total = np.log(y) - np.log(y).mean()
-    r_squared = 1.0 - float(np.dot(residual, residual) / np.dot(total, total))
+    total_ss = float(np.dot(total, total))
+    r_squared = 1.0 - float(np.dot(residual, residual)) / total_ss if total_ss > 0.0 else float("nan")
     result = {
         "exponent": float(slope),
         "prefactor": float(np.exp(intercept)),
@@ -81,10 +84,6 @@ def choice_probabilities(
 def first_passage_time(curve: Sequence[float], threshold: float = 0.5) -> int:
     crossings = np.flatnonzero(np.asarray(curve, dtype=float) >= threshold)
     return int(crossings[0]) if crossings.size else -1
-
-
-def area_under_curve(x: Sequence[float], y: Sequence[float]) -> float:
-    return float(np.trapezoid(np.asarray(y, dtype=float), np.asarray(x, dtype=float)))
 
 
 def bootstrap_confidence_interval(

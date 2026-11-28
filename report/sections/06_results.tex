@@ -67,8 +67,9 @@ $T_q\in\{6,8,11,16\}$ this fit is the least precise of the four.
 \Cref{fig:e2-success} compares success-probability curves for single,
 independent, and clustered marked sets. Each configuration uses every distinct
 set produced by farthest-point or BFS sampling with seeds $0,\dots,19$; this
-gives $14$--$18$ distinct sets per configuration (the single target has one).
-Every independent set is easier than every clustered set on all four graphs:
+gives $9$--$18$ distinct sets per configuration (the single target has one;
+\cref{tab:e2} and \cref{tab:e2-full}).
+Every sampled independent set is easier than every sampled clustered set on all four graphs:
 the largest independent $\HT$ lies below the smallest clustered $\HT$ in each
 case. Independent sets are also much faster than a single target. On the
 $n=16$ barbell the median independent $\HT$ is $16.8$, against $2558$ for one
@@ -83,8 +84,9 @@ graph's bottleneck, not only on the number of marked vertices.
   \centering
   \includegraphics[width=\linewidth]{figures/fig_e2_success.pdf}
   \caption{Success probability versus walk steps for single, independent, and
-  clustered marked sets (medians over distinct sets; shaded bands show the
-  min--max range over sets). Independent targets peak earlier and remain
+  clustered marked sets (means over distinct sets; shaded bands show the
+  min--max range over sets; curves stop at the shortest simulation window
+  among the sets). Independent targets peak earlier and remain
   easier; clustered targets are slower than independent ones and can be slower
   or faster than the single target.}
   \label{fig:e2-success}
@@ -93,13 +95,14 @@ graph's bottleneck, not only on the number of marked vertices.
 \begin{table}[t]
   \centering
   \small
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}llccccc@{}}
     \toprule
-    Graph & Marked set & sets & median $\HT$ [min, max] & median $\HT^+/\HT$ & max $\HT^+/\HT$ & median $T_q$ \\
+    Graph & Marked set & sets & $\HT$: median [min, max] & \multicolumn{2}{c}{$\HT^+/\HT$: median, max} & median $T_q$ \\
     \midrule
     Grid $8\times8$ & single & 1 & 95.5 & 1.00 & 1.00 & 17 \\
     Grid $8\times8$ & independent & 18 & 34.8 [26.9, 39.7] & 1.02 & 1.05 & 10 \\
-    Grid $8\times8$ & clustered & 18 & 85.0 [41.5, 131.1] & 1.06 & 1.09 & 20 \\
+    Grid $8\times8$ & clustered & 18 & 85.0 [41.5, 131.1] & 1.06 & 1.09 & 20.5 \\
     Barbell $n=16$ & single & 1 & 2558.0 & 1.00 & 1.00 & 134 \\
     Barbell $n=16$ & independent & 18 & 16.8 [16.4, 415.1] & 1.53 & 2.94 & 7 \\
     Barbell $n=16$ & clustered & 16 & 2768.0 [1893.1, 2781.3] & 1.00 & 1.04 & 133 \\
@@ -117,7 +120,9 @@ sets have $\HT^+/\HT$ between $1.35$ and $1.53$, and one set, $\{0,21,25,29\}$,
 reaches $2.94$ (with $\HT=415$, still six times below the single-target value).
 So a moderate $\HT^+$ penalty can arise from a specific independent arrangement
 without the adversarial construction. The right panel shows the AGJK adversarial
-torus, where the ratio grows from $5.5$ at $L=18$ to $8.8$ at $L=36$. This is the
+torus, where the ratio grows from $5.5$ at $L=18$ to $8.8$ at $L=36$ ($\HT$ and
+$\HT^+$ are computed exactly for all $L$; the walk itself is simulated only at
+$L=18$, $N=324$). This is the
 only family in our data where the penalty grows with size. The growth is
 consistent with AGJK's $\Omega(N^2)$ statement, but a range of $L\le36$ cannot
 establish the asymptotic rate. For $L=18$ the interpolated walk still reaches
@@ -140,13 +145,13 @@ large $\HT^+$ value.
 
 \Cref{fig:e3} shows the toy semantic graph and the target activation from the
 cue \texttt{animal} to two targets: \texttt{dog} (distance $1$) and
-\texttt{violin} (distance $4$). The spectral gap is $\lambda_1=0.0333$, giving a
-relaxation time of $30.0$ steps. Peaks are taken over $\tau\le50$. For the near
+\texttt{violin} (distance $4$). The spectral gap is $\Delta=0.0333$, giving a
+relaxation time of $30.0$ time units. Peaks are taken over $\tau\le50$. For the near
 target the CRW peaks early, at $0.158$ with $\tau=0.13$, and then decays to its
 stationary value $0.061$. The CTQW peak is larger and later, $0.337$ at
 $\tau=47.5$; the window does not change this peak for $\tau\ge50$. For the far
 target the CTQW peaks at $0.268$ with $\tau=19.3$. The CRW has no interior peak:
-it rises monotonically to its stationary value $\pi_{\text{violin}}=0.046$, which
+it rises monotonically to its stationary value $\pi_{\text{violin}}=0.045$, which
 is reached by $\tau\approx 8$.
 
 \begin{figure}[t]
@@ -154,8 +159,8 @@ is reached by $\tau\approx 8$.
   \includegraphics[width=\linewidth]{figures/fig_e3_semantic.pdf}
   \caption{Toy semantic graph and target activation from the cue
   \texttt{animal}. Time is normalized by the spectral gap. The CTQW produces
-  larger and later peaks than the CRW, especially for the cross-community
-  target \texttt{violin}.}
+  higher and later (window-dependent) peaks than the CRW for both targets; its
+  early AUC is larger only for the cross-community target \texttt{violin}.}
   \label{fig:e3}
 \end{figure}
 
@@ -174,15 +179,15 @@ the CRW never peaks above its stationary value.
 \subsection{Multi-alternative choice under coupling (E4)}
 \label{sec:results-e4}
 
-The decision experiment has the same pitfall as E5. Our first readout took
-the choice distribution at the first time the total option probability
-crossed $0.5$. Because the coherent walk oscillates, that time jumps between
+The decision experiment has the same pitfall as E5. The first-crossing readout
+takes the choice distribution at the first time the total option probability
+crosses $0.5$. Because the coherent walk oscillates, that time jumps between
 very different phases when the graph changes slightly. Across the laziness
 sweep $\eta\in\{0,0.05,0.1,0.2\}$ and ten draws of $\pm20\%$ edge-weight jitter,
 the probability of the uncoupled option under this readout moves by a median
 of $0.44$ and up to $0.78$ (\cref{fig:e4}, bottom right), so it cannot support
-any claim about the effect of coupling. We replace it
-with two phase-free quantum readouts: \emph{random stopping}, the choice
+any claim about the effect of coupling. We therefore use two
+phase-free quantum readouts: \emph{random stopping}, the choice
 distribution averaged over a uniform stopping time $t\in\{1,\dots,400\}$, and
 \emph{detection}, in which a position measurement at rate $p=0.2$ per step
 ends the decision as soon as it lands on an option terminal.
@@ -208,7 +213,7 @@ asymmetric graph coupling mostly redistributes mass inside the coupled pair
 (option B rises from $0.32$ to $0.51$, option C falls from $0.26$ to $0.09$) while the uncoupled
 option changes little ($0.426$ to $0.409$). The quantum effect is therefore a
 qualitative difference, not a matter of degree. Its cost is time: the mean
-decision time under detection is $31$--$44$ steps, against $17$--$27$ for the
+decision time under detection is $30$--$43$ steps, against $17$--$27$ for the
 classical walk, because only one step in five is measured.
 
 \begin{figure}[t]
@@ -235,12 +240,11 @@ A pure quantum walk does not approach its target monotonically; its success
 probability oscillates. Any comparison at a single deadline therefore depends
 on where that deadline falls in the oscillation. The top-left panel of
 \cref{fig:e5} makes this explicit for the single-target grid: at $p=0$ the
-readout success peaks at $0.449$ at $T=13$ and is only $0.013$ at $T=20$. An
-earlier version of this analysis compared measurement rates at $T=20$ only and
-reported a $12\times$ gain from measurement; that gain came from the deadline
-sitting in a trough. Under the unified lazy walk ($\eta=0.1$), which shifts
-the oscillation, the same comparison gives only $1.6\times$, and averaging over
-deadlines removes the gain entirely (below). We therefore report two
+readout success peaks at $0.449$ at $T=13$ and is only $0.013$ at $T=20$, so a
+comparison of measurement rates at $T=20$ alone reflects the trough rather than
+the effect of measurement. At that deadline measurement appears to raise
+success by $1.6\times$, but averaging over deadlines removes the gain entirely
+(below). We therefore report two
 deadline-free readouts.
 
 \paragraph{Readout model.} Here the observer reads the position once at the
@@ -256,10 +260,12 @@ model, measurement buys predictability, not success.
 \paragraph{Detection model.} Here a measurement that lands on a marked vertex
 ends the search, as in a recognition event, and a final readout is made at the
 deadline. Now $p=0$ is the pure walk read once at $T$ and $p=1$ is exactly the
-classical first-passage probability $\Pr[\tau_M\le T]$.
-\Cref{tab:e5} and the right half of \cref{fig:e5} show the result. Before
-$T\approx15$ the pure walk wins in every case, because its first coherent peak
-arrives before measurement has had time to help. For clustered targets an
+classical first-passage probability $\Pr[\sigma_M\le T]$.
+\Cref{tab:e5} and the right half of \cref{fig:e5} show the result. On the grid
+the pure walk wins before $T\approx15$, because its first coherent peak
+arrives before measurement has had time to help; on the semantic graph it wins
+only at isolated coherent peaks, and the classical walk is often best already
+for small $T$. For clustered targets an
 intermediate rate is best for $T\gtrsim20$, apart from single-step revisits of
 a later pure-walk peak (e.g.\ $T=35$ on the grid):
 $p^\ast=0.2$--$0.3$ finds the cluster by $T=40$ with probability
@@ -278,7 +284,7 @@ $0.01$ of the best ($p=0.5$) afterwards.
   \includegraphics[width=\linewidth]{figures/fig_e5_robustness.pdf}
   \caption{Coherence versus intermediate measurement. Top left: readout
   success $p_T$ on the single-target grid (rows are the tested $p$ values,
-  not to scale); the dotted line marks the old deadline $T=20$. Top right: probability that the target cluster has been found
+  not to scale). Top right: probability that the target cluster has been found
   by $T$ in the detection model. Bottom left: best measurement rate $p^\ast$ as
   a function of the deadline. Bottom right: detection probability at $T=40$
   versus $p$.}
@@ -318,12 +324,14 @@ once the target is seen. The last option wins when the target is extended
 \label{sec:results-e6}
 
 E1 uses regular graphs. E6 asks whether the $\sqrt{\HT}$ law survives on
-graphs that resemble semantic networks: Watts--Strogatz small-world graphs with
+graphs that resemble semantic networks (\cref{fig:e6}): Watts--Strogatz small-world graphs with
 $N\in\{32,64\}$, $k=4$, and rewiring probability $\beta\in\{0,0.05,0.2,1\}$, and
 Barab\'asi--Albert scale-free graphs with $m=2$. Each configuration uses five
 random seeds. The marked vertex is either the highest-degree (``hub'') or the
 lowest-degree (``peripheral'') vertex, giving $100$ graph--target instances in
-total. Over all instances the quantum search time follows
+total. At $\beta=0$ the ring lattice is deterministic and vertex-transitive, so
+its five seeds and its two target types coincide; these $20$ instances are
+only two distinct cases ($N=32$ and $N=64$). Over all instances the quantum search time follows
 $T_q\sim\HT^{0.52}$ (95\% CI $[0.49,0.54]$, $R^2=0.94$). The exponent is
 slightly above $1/2$ on the small-world family ($0.54$, $80$ instances) and
 slightly below on the scale-free family ($0.45$, $20$ instances).
@@ -332,7 +340,7 @@ Rewiring shortens classical hitting times for hub targets from $91$ to $25$
 ($N=32$) and from $334$ to $52$ ($N=64$). Their quantum speedup falls from
 $4.3$ to $2.7$ and from $8.0$ to $4.0$. Peripheral targets are harder
 classically, and their speedup stays between about $4$ and $9$, with a
-non-monotone dependence on $\beta$. On scale-free graphs the contrast is
+dependence on $\beta$ that is monotone at $N=32$ and non-monotone at $N=64$. On scale-free graphs the contrast is
 largest: hub targets have $\HT\approx11$--$20$ and speedup $1.8$--$2.4$, while
 peripheral targets have $\HT\approx143$--$298$ and speedup $6.8$--$11.5$. Across
 all instances $\log T_q$ tracks $\log\HT$ closely (correlation of

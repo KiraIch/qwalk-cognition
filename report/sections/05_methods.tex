@@ -19,7 +19,7 @@ For a graph $G=(V,E)$ we form the row-stochastic random-walk matrix
   P_{xy}=\frac{A_{xy}}{\sum_{z}A_{xz}},
 \end{equation}
 where $A$ is the adjacency matrix. All Szegedy and AGJK walks (E1, E2, E4,
-E5) use the lazy walk $P\mapsto(1-\eta)P+\eta I$ with $\eta=0.1$; the AGJK
+E5, E6) use the lazy walk $P_\eta=(1-\eta)P+\eta I$ with $\eta=0.1$; the AGJK
 adversarial torus uses $\eta=0.2$, following the original construction.
 Laziness removes the eigenvalue $-1$ of bipartite graphs and multiplies every
 hitting time by exactly $1/(1-\eta)$, so it does not change any scaling law.
@@ -30,17 +30,17 @@ $2\eta-1$ of the eigenvalue $-1$. (When $\lambda_2<0$, as on small complete
 graphs, the phase gap exceeds $1$.) A
 marked set $M\subset V$ is either a single target, an independent set of $k$
 vertices chosen by farthest-point sampling, a connected cluster grown by BFS,
-or a set of option terminals. Table~\ref{tab:experiment-matrix} lists the
+or a set of option terminals. \Cref{tab:experiment-matrix} lists the
 experiment matrix.
 
 \begin{table}[t]
   \centering
   \small
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.05\linewidth}
+    >{\raggedright\arraybackslash}p{0.22\linewidth}
     >{\raggedright\arraybackslash}p{0.23\linewidth}
-    >{\raggedright\arraybackslash}p{0.24\linewidth}
-    >{\raggedright\arraybackslash}p{0.15\linewidth}
-    >{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+    >{\raggedright\arraybackslash}p{0.14\linewidth}
+    >{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
     \toprule
     ID & Graph / system & Marked set & Noise & Main metric \\
     \midrule
@@ -108,7 +108,7 @@ bound
   \qquad t\le 3\sqrt{\HT}+5,
   \label{eq:lower-bound}
 \end{equation}
-where $T_t$ is the Chebyshev polynomial of the first kind. We then run the
+where $T_t$ is the Chebyshev polynomial of the first kind and $\Pi_M=\sum_{x\in M}\lvert x\rangle\langle x\rvert$ projects onto the marked set. We then run the
 actual walk $W(s)$ and record
 \begin{equation}
   p_M(t)=\left\lVert(I\otimes\Pi_M)W^t(s)\lvert\bar 0\rangle
@@ -134,10 +134,10 @@ actual operator $W(s)$.
 For the semantic experiment we use a continuous-time quantum walk (CTQW) and a
 continuous-time random walk (CRW) from the same cue vertex. Let
 \begin{equation}
-  L_{\mathrm{sym}}=I-D^{-1/2}AD^{-1/2}
+  L_{\mathrm{sym}}=I-\mathrm{Deg}^{-1/2}A\,\mathrm{Deg}^{-1/2}
 \end{equation}
-be the symmetric normalized Laplacian and
-$L_{\mathrm{rw}}=I-D^{-1}A$ the random-walk generator. The two models are
+be the symmetric normalized Laplacian, where $\mathrm{Deg}$ is the diagonal degree matrix of $A$, and
+$L_{\mathrm{rw}}=I-\mathrm{Deg}^{-1}A$ the random-walk generator. The two models are
 \begin{equation}
   \lvert\psi(t)\rangle=e^{-iL_{\mathrm{sym}}t}\lvert c\rangle,
   \qquad
@@ -145,7 +145,7 @@ $L_{\mathrm{rw}}=I-D^{-1}A$ the random-walk generator. The two models are
   \label{eq:ctqw-crw}
 \end{equation}
 with $\rho(0)=\lvert c\rangle\langle c\rvert$ at the cue $c$. Time is reported
-in units of the spectral gap, $\tau=\lambda_1t$, so that both walks are
+in units of the spectral gap, $\tau=\Delta t$, so that both walks are
 compared at the same relaxation scale. The target activation is
 $p_T(t)=\lvert\langle T\vert\psi(t)\rangle\rvert^2$ for CTQW and
 $p_T(t)=\rho_T(t)$ for CRW. We record the peak activation, time of peak, area
@@ -164,7 +164,7 @@ with $s=0.9$ and initial state $\lvert\bar 0\rangle\lvert\text{hub}\rangle$.
 The classical model runs the same graph with all option terminals absorbing.
 For each model we compute the option probabilities $p_i(t)$ and the total
 decision probability $P_M(t)=\sum_i p_i(t)$, with $T_{\max}=400$. We compare
-four readouts. (i) \emph{First crossing} (our original readout): choice
+four readouts. (i) \emph{First crossing}: choice
 probabilities are the normalized $p_i(t)$ at the first $t$ with
 $P_M(t)\ge0.5$, or at $\arg\max_tP_M(t)$ if the threshold is never reached.
 (ii) \emph{Random stopping}: $P_i\propto T_{\max}^{-1}\sum_{t=1}^{T_{\max}}p_i(t)$.
@@ -205,7 +205,7 @@ In the \emph{detection model}, a measurement that lands on $M$ ends the search;
 the recursion is the same except that this mass is moved to a ``found''
 counter instead of being reset (\cref{app:measurement}). With a final readout
 at the deadline $T$, $F_p(T)$ is the probability that the target has been found
-by $T$; $F_0$ equals the pure readout curve and $F_1(T)=\Pr[\tau_M\le T]$ for
+by $T$; $F_0$ equals the pure readout curve and $F_1(T)=\Pr[\sigma_M\le T]$ for
 the classical walk. We report $F_p(T)$ for $T\in\{20,40,80,120\}$ and the best
 rate $p^\ast(T)=\arg\max_pF_p(T)$.
 
@@ -224,7 +224,7 @@ PyYAML, and pytest. The environment is created with the Miniforge file
 \texttt{code/environment.yml} (environment \texttt{qwalk-cognition}). All
 random choices use explicit seeds; the configuration files are
 \texttt{code/configs/base.yaml} and \texttt{code/configs/experiments.yaml}. The
-test suite contains 71 tests covering unitarity, norm preservation, the
+test suite contains 72 tests covering unitarity, norm preservation, the
 classical limit, hitting-time identities, decision normalization, and the
 exact measurement ensemble. Every figure in this paper is regenerated by the
 commands listed in \texttt{code/README.md}.

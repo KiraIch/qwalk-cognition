@@ -7,8 +7,9 @@
 The model treats a graph as a semantic or decision network and the walk as a
 deliberation process. \Cref{tab:mapping} lists the correspondence. The mapping
 is deliberately minimal: every cognitive quantity is a statistic of the walk,
-so the model can be simulated and compared with a classical baseline without
-additional free parameters.
+so the model can be simulated and compared with a classical baseline; its
+parameters ($s$, $\eta$, $p$, the coupling weight, and the deadline) are set in
+advance rather than fitted to data.
 
 \begin{table}[t]
   \centering
@@ -28,7 +29,7 @@ additional free parameters.
     First threshold crossing & response time under a deadline \\
     $P_i$ for option sets $M_i$ & choice probability \\
     $\HT$, $\HTp$ & expected search difficulty, context difficulty \\
-    Spectral gap $\lambda_1$ & deliberation / relaxation speed \\
+    Spectral gap $\Delta$ & deliberation / relaxation speed \\
     Interpolation $s$ & commitment or absorption strength \\
     Measurement rate $p$ & introspection or noise level \\
     \bottomrule
@@ -116,12 +117,12 @@ principle, behaviorally.
 \begin{enumerate}[leftmargin=1.4em]
   \item For well-connected graphs and a single target, quantum search time
   scales as $\sqrt{\HT}$ and beats the classical baseline.
-  \item Every independent target set is easier than every clustered one; a
+  \item Independent target sets are easier than clustered ones; a
   large $\HT^+$ penalty requires a structured marked set rather than clustering
   alone.
-  \item Semantic distance changes activation timing; the quantum walk has a
-  higher peak for far targets, while the classical walk has a higher early AUC
-  for near targets.
+  \item Semantic distance changes early activation; the quantum walk has a
+  higher early AUC for far targets, while the classical walk has a higher
+  early AUC for near targets.
   \item Coherence and measurement trade off: the pure walk has the highest
   timed peak, while a partially measured walk that can stop on detection finds
   extended (clustered) targets faster than both the pure and the classical

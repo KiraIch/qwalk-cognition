@@ -486,7 +486,7 @@ Figure 5（`fig_e3_semantic.pdf`）有四個 panel：
 | 不對稱三選項 | 0.342 | 0.470 |
 | 對稱三選項，古典 | 1/3 | 1/3（不變） |
 
-決策時間：偵測讀出 31–44 步；古典吸收 17–27 步。
+決策時間：偵測讀出 30–43 步；古典吸收 17–27 步。
 
 ### 5.4 怎麼讀
 
@@ -588,7 +588,7 @@ H4 原本主張：弱測量可能改善成功率；強測量破壞優勢；存�
 - Hub speedup 隨 rewiring 下降（N=64：8.0 → 4.0）；peripheral speedup 為 4–9。
 - BA：hub speedup 1.8–2.4，peripheral 6.8–11.5。
 - 來源：`code/results/raw/E6_smallworld.csv`；圖：`code/figures/E6_smallworld.pdf`。
-- 測試數：目前共 71 個測試。
+- 測試數：目前共 72 個測試。
 
 
 ## 7. 跨實驗綜合：RQ1–RQ3 與 H1–H4

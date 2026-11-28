@@ -10,14 +10,15 @@ stationary if $\pi P=\pi$. For a reversible chain, detailed balance holds:
 $\pi_xP_{xy}=\pi_yP_{yx}$ for all $x,y$.
 
 Given a non-empty marked set $M\subset V$, the hitting time is the expected
-number of steps needed to reach $M$ from the stationary distribution,
+number of steps needed to reach $M$ from the stationary distribution
+conditioned on starting outside $M$,
 \begin{equation}
-  \HT(P,M)=\mathbb{E}_{X_0\sim\pi}\left[\min\{t\ge0:X_t\in M\}\right].
+  \HT(P,M)=\mathbb{E}_{X_0\sim\pi(\cdot\mid X_0\notin M)}\left[\min\{t\ge0:X_t\in M\}\right].
 \end{equation}
-For computations we use the equivalent conditioned form
+For computations we write it as
 \begin{equation}
   \HT(P,M)=\frac{1}{1-p_M}\sum_{x\notin M}\pi_x h_x,
-  \qquad h_x=1+\sum_yP_{xy}h_y,\quad x\notin M,
+  \qquad h_x=1+\sum_yP_{xy}h_y\ (x\notin M),\quad h_y=0\ (y\in M),
   \label{eq:background-ht}
 \end{equation}
 with $p_M=\sum_{x\in M}\pi_x$. The linear system in \eqref{eq:background-ht}
@@ -90,12 +91,15 @@ propose a quantum walk framework for multi-alternative decision making
 semantic graphs to model the emergence of insight through interference
 \citep{pavone2025}. Epping et al.\ develop an open-system model of choice and
 response time \citep{epping2023}, and Widdows et al.\ give quantum circuit
-components for cognitive decision-making \citep{widdows2023}.
+components for cognitive decision-making \citep{widdows2023}. \Cref{tab:literature} summarizes how these works relate to this project.
 
 \begin{table}[t]
   \centering
   \small
-  \begin{tabular}{@{}p{0.23\linewidth}p{0.25\linewidth}p{0.25\linewidth}p{0.19\linewidth}@{}}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}
+    >{\raggedright\arraybackslash}p{0.25\linewidth}
+    >{\raggedright\arraybackslash}p{0.25\linewidth}
+    >{\raggedright\arraybackslash}p{0.19\linewidth}@{}}
     \toprule
     Paper & Model & Cognitive phenomenon & Role here \\
     \midrule

@@ -36,21 +36,6 @@ def interpolated_transition(P: np.ndarray, marked: Iterable[int], s: float) -> n
     return (1.0 - s) * P + s * absorbing_transition(P, marked)
 
 
-def interpolated_stationary(
-    P: np.ndarray,
-    marked: Iterable[int],
-    s: float,
-    stationary: np.ndarray | None = None,
-) -> np.ndarray:
-    if stationary is None:
-        stationary = stationary_distribution(P)
-    stationary = np.asarray(stationary, dtype=float)
-    marked = np.asarray(sorted(set(int(x) for x in marked)), dtype=int)
-    distribution = (1.0 - s) * stationary.copy()
-    distribution[marked] = stationary[marked]
-    return distribution / (1.0 - s * (1.0 - stationary[marked].sum()))
-
-
 def interpolated_discriminant(P: np.ndarray, marked: Iterable[int], s: float) -> np.ndarray:
     return discriminant_matrix(interpolated_transition(P, marked, s))
 

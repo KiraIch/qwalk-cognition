@@ -21,3 +21,5 @@ venv/
 *.nav
 *.snm
 *.vrb
+
+slides/slides.pdf

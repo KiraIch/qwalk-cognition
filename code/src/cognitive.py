@@ -23,22 +23,9 @@ def vertex_distribution(state: np.ndarray) -> np.ndarray:
     return np.sum(np.abs(state) ** 2, axis=0)
 
 
-def activation_curve(
-    curves: Sequence[Sequence[float]],
-    option_sets: Sequence[Sequence[int]],
-) -> np.ndarray:
-    activation = np.asarray(curves, dtype=float)
-    return np.stack([activation[:, list(option)].sum(axis=1) for option in option_sets], axis=1)
-
-
 def choice_probabilities(state: np.ndarray, option_sets: Sequence[Sequence[int]]) -> np.ndarray:
     distribution = vertex_distribution(state)
     return np.array([float(distribution[list(option)].sum()) for option in option_sets])
-
-
-def response_time(curve: Sequence[float], threshold: float = 0.5) -> int:
-    crossings = np.flatnonzero(np.asarray(curve, dtype=float) >= threshold)
-    return int(crossings[0]) if crossings.size else -1
 
 
 def absorbing_option_curve(

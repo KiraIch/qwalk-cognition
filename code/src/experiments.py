@@ -1024,8 +1024,10 @@ def run_e6(base_config: dict, experiment_config: dict) -> pd.DataFrame:
         for target_type in config["targets"]:
             if target_type == "hub":
                 node = max(nodes, key=lambda v: (degrees[v], -v))
-            else:
+            elif target_type == "peripheral":
                 node = min(nodes, key=lambda v: (degrees[v], v))
+            else:
+                raise ValueError(f"unknown E6 target type: {target_type!r}")
             marked = [node]
             ht = mean_hitting_time(P, marked)
             max_steps = int(np.ceil(window * np.sqrt(ht))) + padding

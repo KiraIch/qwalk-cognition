@@ -47,24 +47,6 @@ def save_figure(figure, path: str | Path) -> None:
     figure.savefig(path.with_suffix(".png"), bbox_inches="tight", dpi=220)
 
 
-def plot_curve(
-    x: np.ndarray,
-    y: np.ndarray,
-    label: str,
-    xlabel: str,
-    ylabel: str,
-    path: str | Path,
-) -> None:
-    set_style()
-    figure, axis = plt.subplots()
-    axis.plot(np.asarray(x), np.asarray(y), label=label)
-    axis.set_xlabel(xlabel)
-    axis.set_ylabel(ylabel)
-    axis.legend()
-    save_figure(figure, path)
-    plt.close(figure)
-
-
 def plot_e1_scaling(frame, summary: dict, path: str | Path) -> None:
     set_style()
     figure, axes = plt.subplots(2, 2, figsize=(7.2, 5.6))
@@ -121,7 +103,10 @@ def plot_e2_success(frame, curves, path: str | Path) -> None:
             subset = case[case["kind"] == kind]
             if subset.empty:
                 continue
-            summary = subset.groupby("t")["p"].agg(["mean", "min", "max"])
+            summary = subset.groupby("t")["p"].agg(["mean", "min", "max", "count"])
+            # Sets have different step windows; keep only steps covered by
+            # every set so the mean and band are over the same sets at all t.
+            summary = summary[summary["count"] == summary["count"].max()]
             axis.plot(
                 summary.index,
                 summary["mean"],
@@ -518,7 +503,6 @@ def plot_e5_robustness(
     )
     heat_axis.set_yticks(range(len(probabilities)))
     heat_axis.set_yticklabels([f"{value:g}" for value in probabilities])
-    heat_axis.axvline(deadline, color="white", linestyle=":", linewidth=0.9)
     heat_axis.set_xlabel("readout time $T$")
     heat_axis.set_ylabel("measurement probability $p$")
     heat_axis.set_title("Readout success $p_T$ (grid, single)")
@@ -570,7 +554,7 @@ def plot_e5_robustness(
 
 
 E4_READOUT_STYLES = {
-    "quantum_threshold": ("#999999", ":", "quantum, first crossing (v1)"),
+    "quantum_threshold": ("#999999", ":", "quantum, first crossing"),
     "quantum_average": ("#c55a11", "-", "quantum, random stopping"),
     "quantum_detect": ("#7d3c98", "--", "quantum, detection $p=0.2$"),
     "classical": ("#1f4e79", "-", "classical, absorbing"),

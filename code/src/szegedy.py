@@ -26,14 +26,6 @@ def discriminant_matrix(P: np.ndarray) -> np.ndarray:
     return np.sqrt(P * P.T)
 
 
-def is_reversible(P: np.ndarray, stationary: np.ndarray | None = None, atol: float = 1e-10) -> bool:
-    P = np.asarray(P, dtype=float)
-    if stationary is None:
-        stationary = stationary_distribution(P)
-    flow = stationary[:, None] * P
-    return bool(np.allclose(flow, flow.T, atol=atol))
-
-
 def _householder_completion(p: np.ndarray) -> np.ndarray:
     p = np.asarray(p, dtype=complex)
     n = p.size

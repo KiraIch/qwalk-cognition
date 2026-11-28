@@ -4,15 +4,15 @@
 This project used the AGJK marked-vertex search algorithm as the QIS core of a
 process-level model of cognitive search. We implemented the Szegedy and
 interpolated walks, verified the $\widetilde O(\sqrt{\HT})$ scaling on four
-graph families, including small-world and scale-free graphs, and compared
+graph families and on small-world and scale-free graphs, and compared
 single, independent, and clustered targets. The main structural finding is that
-every independent set is easier than every clustered set, while clustered sets
+every sampled independent set is easier than every sampled clustered set, while clustered sets
 can be easier or harder than a single target. The large $\HT^+\gg\HT$ gap
 requires the adversarial periodic arrangement of AGJK; a moderate gap also
 appears for one independent set on a barbell graph. On the
 cognitive side, a toy semantic graph produced distance-dependent activation
-patterns, a multi-branch decision graph produced a robust similarity-like
-context effect under option coupling that the classical walk lacks, and a partial-measurement model showed
+patterns, a multi-branch decision graph produced a similarity-like
+context effect (robust under the detection readout) under option coupling that the classical walk lacks, and a partial-measurement model showed
 that, beyond the shortest deadlines, an intermediate measurement rate that can
 stop the search finds clustered targets faster than both the pure quantum and
 the classical walk.

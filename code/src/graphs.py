@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 
 import networkx as nx
 import numpy as np
@@ -32,10 +32,6 @@ def grid_graph(length: int) -> nx.Graph:
 
 def hypercube_graph(dim: int) -> nx.Graph:
     return nx.convert_node_labels_to_integers(nx.hypercube_graph(dim))
-
-
-def random_regular_graph(n: int, degree: int, seed: int | None = None) -> nx.Graph:
-    return nx.random_regular_graph(degree, n, seed=seed)
 
 
 def barbell_graph(n_each: int) -> nx.Graph:
@@ -185,47 +181,6 @@ def branched_decision_graph(
     return graph, tuple(terminals), tuple(tuple(branch) for branch in branches)
 
 
-def line_decision_graph(length: int) -> tuple[nx.Graph, tuple[int, ...]]:
-    if length < 2:
-        raise ValueError("length must be at least 2")
-    graph = nx.path_graph(length)
-    return graph, (0, length - 1)
-
-
-def multi_branch_decision_graph(
-    branch_length: int,
-    n_options: int,
-    rung_probability: float = 0.0,
-    seed: int | None = None,
-) -> tuple[nx.Graph, tuple[int, ...]]:
-    if branch_length < 1:
-        raise ValueError("branch_length must be positive")
-    if n_options < 2:
-        raise ValueError("n_options must be at least 2")
-    graph = nx.Graph()
-    graph.add_node(0)
-    branches: list[list[int]] = []
-    terminals: list[int] = []
-    for _ in range(n_options):
-        previous = 0
-        branch: list[int] = []
-        for _ in range(branch_length):
-            node = graph.number_of_nodes()
-            graph.add_node(node)
-            graph.add_edge(previous, node)
-            branch.append(node)
-            previous = node
-        branches.append(branch)
-        terminals.append(previous)
-    if rung_probability > 0.0:
-        rng = np.random.default_rng(seed)
-        for depth in range(branch_length):
-            for option in range(n_options):
-                if rng.random() < rung_probability:
-                    graph.add_edge(branches[option][depth], branches[(option + 1) % n_options][depth])
-    return graph, tuple(terminals)
-
-
 def transition_matrix(
     graph: nx.Graph,
     self_loop: float = 0.0,
@@ -308,14 +263,3 @@ def marked_set(
     if kind == "clustered":
         return clustered_marked(graph, k, seed=seed)
     raise ValueError(f"unknown marked-set kind: {kind}")
-
-
-def option_sets(
-    terminals: Sequence[int],
-    extra: Iterable[Sequence[int]] | None = None,
-) -> list[list[int]]:
-    sets = [[int(terminal)] for terminal in terminals]
-    if extra is not None:
-        for index, nodes in enumerate(extra):
-            sets[index].extend(int(node) for node in nodes)
-    return sets

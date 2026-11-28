@@ -3,7 +3,7 @@ PY ?= python3
 PYTHONDONTWRITEBYTECODE := 1
 export PYTHONDONTWRITEBYTECODE
 
-.PHONY: all test results figures sync manifest report clean
+.PHONY: all test results sync manifest report clean
 
 all: test results sync manifest report
 

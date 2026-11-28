@@ -16,6 +16,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 \usepackage{placeins}
+\setlength{\emergencystretch}{2em}
 
 \newcommand{\HT}{\mathrm{HT}}
 \newcommand{\HTp}{\mathrm{HT}^{+}}
@@ -34,8 +35,7 @@
 
 \title{Quantum Walk Search for Marked Vertices as a Model of Cognitive Search:\\[0.3em]
 \large From Semantic Memory Retrieval to Multi-Alternative Decision Making}
-\author{[Student Name 1] \quad [Student ID 1]\\[0.2em]
-[Student Name 2] \quad [Student ID 2]}
+\author{ChiaAn Lin}
 \date{EE5105 Special Topics in Quantum Information Science\\
 Instructor: Prof. Shih-Han Hung \quad Fall 2026}
 
@@ -47,21 +47,21 @@ Instructor: Prof. Shih-Han Hung \quad Fall 2026}
 We use the Ambainis--Gily\'en--Jeffery--Kokainis (AGJK) marked-vertex search
 algorithm as the technical core of a process-level model of cognitive search.
 Numerically, the quantum search time scales as $T_q\sim \HT^{0.44\text{--}0.52}$
-on complete graphs, cycles, grids, and hypercubes, and on small-world and
-scale-free graphs with exponent $0.52$. Every independent marked set is easier
-than every clustered one, while clustered sets can be easier or harder than a
+on complete graphs, cycles, grids, and hypercubes, and with pooled exponent
+$0.52$ on small-world and scale-free graphs. Every sampled independent marked
+set is easier than every sampled clustered one, while clustered sets can be easier or harder than a
 single target. The extended-hitting-time gap grows with size only in the AGJK
 adversarial torus construction (up to $8.8$ at $L=36$); one independent set on a
 barbell graph shows a gap of $2.9$. On
-a toy semantic graph, continuous-time quantum walks produce larger and later
-target activation than classical diffusion, especially for cross-community
-targets. In a multi-alternative decision graph, coupling two options shifts the
+a toy semantic graph, continuous-time quantum walks give more early activation
+than classical diffusion for a cross-community target and less for a
+neighboring one. In a multi-alternative decision graph, coupling two options shifts the
 quantum choice probability toward the uncoupled option (from $1/3$ to $0.50$
 on a symmetric three-option graph), whereas the classical choice stays
 uniform; this holds only
 under phase-free readouts, and we show that a first-threshold readout is
-dominated by the oscillation phase. A partial-
-measurement sweep shows that the pure walk has the highest peak but needs it
+dominated by the oscillation phase. A partial-measurement
+sweep shows that the pure walk has the highest peak but needs it
 to be timed; when a measurement can end the search, an intermediate rate
 ($p\approx0.2$--$0.3$) finds clustered targets by a moderate deadline with
 higher probability than either the pure quantum or the classical walk
@@ -80,9 +80,9 @@ without claiming a biological quantum advantage.
 \input{sections/08_conclusion}
 
 \section*{AI Tool Usage}
-An AI coding assistant was used for code scaffolding, experiment automation,
+The AI coding assistant Claude Code (Anthropic; Claude Opus 5.5, Sonnet 5.5, and Haiku 5.5 models) was used for code scaffolding, experiment automation,
 and LaTeX drafting. All technical derivations, experiment design, numerical
-results, and interpretations were checked by the authors. The AI tool was not
+results, and interpretations were checked by the author. The AI tool was not
 used to generate research results or citations without verification.
 
 \appendix

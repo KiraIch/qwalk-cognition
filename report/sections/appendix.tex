@@ -7,7 +7,7 @@ be the expected hitting time from an unmarked vertex. Then
 \begin{equation}
   h=1+\frac{N-2}{N-1}h,
 \end{equation}
-so $h=N-1$. Since the stationary distribution is uniform and we condition on
+so $h=N-1$ (for the non-lazy walk; the lazy walk with parameter $\eta$ multiplies every hitting time in this appendix by $1/(1-\eta)$). Since the stationary distribution is uniform and we condition on
 starting outside the marked set, $\HT=N-1$.
 
 \paragraph{Cycle.}
@@ -101,16 +101,17 @@ hitting time grows only linearly.
 \begin{table}[t]
   \centering
   \small
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}llccccc@{}}
     \toprule
-    Graph & Marked set & sets & median $\HT$ [min, max] & median $\HT^+/\HT$ & max $\HT^+/\HT$ & median $T_q$ \\
+    Graph & Marked set & sets & $\HT$: median [min, max] & \multicolumn{2}{c}{$\HT^+/\HT$: median, max} & median $T_q$ \\
     \midrule
     Grid $6\times6$ & single & 1 & 46.1 & 1.00 & 1.00 & 12 \\
     Grid $6\times6$ & independent & 14 & 15.7 [12.7, 17.4] & 1.01 & 1.02 & 7 \\
     Grid $6\times6$ & clustered & 17 & 40.1 [17.6, 54.9] & 1.09 & 1.10 & 14 \\
     Grid $8\times8$ & single & 1 & 95.5 & 1.00 & 1.00 & 17 \\
     Grid $8\times8$ & independent & 18 & 34.8 [26.9, 39.7] & 1.02 & 1.05 & 10 \\
-    Grid $8\times8$ & clustered & 18 & 85.0 [41.5, 131.1] & 1.06 & 1.09 & 20 \\
+    Grid $8\times8$ & clustered & 18 & 85.0 [41.5, 131.1] & 1.06 & 1.09 & 20.5 \\
     Barbell $n=8$ & single & 1 & 373.6 & 1.00 & 1.00 & 51 \\
     Barbell $n=8$ & independent & 11 & 7.6 [7.1, 7.6] & 1.38 & 1.38 & 5 \\
     Barbell $n=8$ & clustered & 9 & 425.3 [196.6, 433.2] & 1.01 & 1.09 & 48 \\
@@ -137,10 +138,13 @@ from \texttt{Final/code}. Everything is reproduced from \texttt{Final/code} with
 make all
 \end{verbatim}
 which runs the tests, all six experiments, copies the figures used in the paper,
-writes \texttt{results/MANIFEST.json} (git commit, dirty-tree flag, package
+writes \texttt{results/\allowbreak MANIFEST.json} (git commit, dirty-tree flag, package
 versions, and SHA-256 checksums of configs and results), and compiles the report.
 Single experiments can be run with, for example,
-\texttt{python -m src.experiments --only E6}. The complete run takes about
-fifteen minutes, most of it in E4's robustness sweep. The test suite contains 71
+\begin{verbatim}
+python -m src.experiments --only E6
+\end{verbatim}
+The complete run takes about
+fifteen minutes, most of it in E4's robustness sweep. The test suite contains 72
 passing tests. The configuration files are \texttt{configs/base.yaml} and
 \texttt{configs/experiments.yaml}; all random choices use explicit seeds.

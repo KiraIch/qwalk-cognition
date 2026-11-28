@@ -27,13 +27,16 @@ arrangement and of the resulting spectral structure.
 
 The semantic experiment shows a distance-dependent difference between CTQW and
 CRW. For a near target the classical walk activates the neighbor immediately
-and has a larger early AUC. For a far target the quantum walk maintains a
-larger and later peak, and its activation is spread over a larger radius. This
-is consistent with the intuition that coherent propagation can bridge
-communities, while classical diffusion relaxes to the stationary distribution.
-The result is a model-level prediction: a semantic-search experiment should
-see a larger peak but a later response for cross-community targets under the
-quantum model, and an earlier but lower activation under the classical model.
+and has a larger early AUC. For a far target the quantum walk has the larger
+early AUC and an interior peak, whereas the classical activation only rises to
+its stationary value. The quantum peaks are higher for both targets, but they
+are maxima of oscillating curves and depend on the observation window, so the
+AUC is the more reliable comparison. This is consistent with the intuition
+that coherent propagation can bridge communities, while classical diffusion
+relaxes to the stationary distribution. The result is a model-level
+prediction: a semantic-search experiment should see more early activation of
+cross-community targets under the quantum model and more early activation of
+near targets under the classical model.
 
 The decision experiment produces a context effect that the classical walk
 cannot. Coupling two options shifts quantum choice toward the uncoupled
@@ -48,9 +51,8 @@ on its phase.
 
 The decoherence experiment answers the noise question only once the readout
 is specified. Comparing rates at one deadline is unreliable, because the pure
-walk oscillates and the comparison then measures the oscillation phase; our
-own first analysis made this mistake and reported a $12\times$ gain that
-disappears under deadline averaging. If measurement only resets the walk, it
+walk oscillates and the comparison then measures the oscillation phase, and an
+apparent gain from measurement can disappear under deadline averaging. If measurement only resets the walk, it
 makes the success curve flatter but not higher. If a measurement can also end
 the search, the pure walk wins only at short deadlines that catch its first
 peak; beyond that an intermediate rate $p\approx0.2$--$0.3$ beats both the pure
@@ -67,19 +69,19 @@ The technical results are consistent with AGJK \citep{agjk2019}. Our numerical
 protocol tests the simpler interpolated-walk algorithm (Conjecture~3) and cites
 the fast-forwarding theorem as the proved guarantee. The adversarial torus
 reproduces the qualitative $\HT^+\gg\HT$ behavior and shows that the effect
-survives at modest sizes ($L=18$--$36$). We do not claim a new theorem; the
+appears at modest sizes ($L=18$--$36$ for the exact hitting times; the walk
+is simulated at $L=18$). We do not claim a new theorem; the
 contribution is the numerical validation and the cognitive interpretation.
 
 The semantic experiment is closest to Pavone and Faro \citep{pavone2025}, but
-it uses a discrete marked-vertex search perspective rather than an insight
-task. The decision experiment is related to Huang and Busemeyer
+it compares continuous-time quantum and classical spreading on a semantic
+graph rather than modeling an insight task. The decision experiment is related to Huang and Busemeyer
 \citep{huang2022} and to the evidence-accumulation literature
 \citep{chen2022}. The decoherence model is a simplified version of the
 open-system ideas in Epping et al.\ \citep{epping2023}: projective
-measurements at a fixed rate rather than a Lindblad master equation. The
-qualitative conclusion---that noise can help at intermediate levels and hurt at
-strong levels---is consistent with the broader quantum-cognition literature on
-decoherence-assisted processes.
+measurements at a fixed rate rather than a Lindblad master equation. In our
+model measurement helps only when it can end the search (detection); under a
+pure readout it never raises the timed peak.
 
 \subsection{Algorithmic versus biological claims}
 \label{sec:discussion-claims}
@@ -121,7 +123,8 @@ Several limitations should be stated clearly.
   \item \textbf{Simplified noise.} The decoherence model uses projective
   position measurements and resets. It is not a full Lindblad or open-system
   model.
-  \item \textbf{Finite sizes.} The graphs have at most a few hundred vertices.
+  \item \textbf{Finite sizes.} Walks are simulated on graphs with at most a few
+hundred vertices; only the exact torus hitting times reach $N=1296$.
   The asymptotic exponents are estimated from small ranges, especially for the
   grid and hypercube.
 \end{itemize}

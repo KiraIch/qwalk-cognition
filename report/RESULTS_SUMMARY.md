@@ -35,7 +35,7 @@ sets (single target: one set). Medians and ranges over distinct sets, from
 | Grid $6\times6$ | clustered | 17 | 40.1 [17.6, 54.9] | 1.09 (1.10) | 14 |
 | Grid $8\times8$ | single | 1 | 95.5 | 1.00 | 17 |
 | Grid $8\times8$ | independent | 18 | 34.8 [26.9, 39.7] | 1.02 (1.05) | 10 |
-| Grid $8\times8$ | clustered | 18 | 85.0 [41.5, 131.1] | 1.06 (1.09) | 20 |
+| Grid $8\times8$ | clustered | 18 | 85.0 [41.5, 131.1] | 1.06 (1.09) | 20.5 |
 | Barbell $n=8$ | single | 1 | 373.6 | 1.00 | 51 |
 | Barbell $n=8$ | independent | 11 | 7.6 [7.1, 7.6] | 1.38 (1.38) | 5 |
 | Barbell $n=8$ | clustered | 9 | 425.3 [196.6, 433.2] | 1.01 (1.09) | 48 |
@@ -90,8 +90,8 @@ Spread (variation under $\eta$ and $\pm20\%$ edge-weight perturbation):
 | Readout | Spread median | Spread max |
 |---|---:|---:|
 | Random stopping | 0.08 | 0.26 |
-| Detection, $p=0.2$ | to confirm | 0.045 |
-| Classical absorption | to confirm | 0.065 |
+| Detection, $p=0.2$ | 0.036 | 0.045 |
+| Classical absorption | 0.044 | 0.065 |
 | Old first-crossing readout (retracted) | 0.44 | 0.78 |
 
 Uncoupled-option choice probability (detection readout):
@@ -103,7 +103,7 @@ Uncoupled-option choice probability (detection readout):
 | Asymmetric three-option | 0.342 | 0.470 |
 | Symmetric three-option, classical | 1/3 | 1/3 (unchanged) |
 
-Decision time: 31--44 steps (detection), 17--27 steps (classical).
+Decision time: 30--43 steps (detection), 17--27 steps (classical).
 
 ## E5: Decoherence sweep (retracted deadline gain)
 
@@ -136,7 +136,7 @@ Detection model (measurement hit ends the walk; $p=0$ pure quantum, $p=1$ classi
 | Toy clustered | 40 | 0.158 | 0.449 | 0.451 | 0.342 |
 | Toy clustered | 120 | 0.134 | 0.837 | 0.844 | 0.703 |
 
-Summary: for $T\lesssim15$, pure quantum is best. For clustered targets with
+Summary: on the grid, pure quantum is best for $T\lesssim15$; on the semantic graph it wins only at isolated coherent peaks and the classical walk is often best already for small $T$. For clustered targets with
 $T\gtrsim20$, $p\approx0.2$--$0.3$ beats both pure quantum and classical. For single
 targets, the best $p$ moves irregularly toward classical as $T$ changes.
 
@@ -153,4 +153,4 @@ WS exponent $0.54$, BA exponent $0.45$. Hub speedup falls with rewiring
 versus peripheral $6.8$--$11.5$.
 
 Sources: `code/results/raw/E6_smallworld.csv`, figure `E6_smallworld.pdf`.
-Test suite: 71 tests.
+Test suite: 72 tests.

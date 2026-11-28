@@ -21,15 +21,6 @@ def normalized_laplacian(graph: nx.Graph) -> tuple[np.ndarray, np.ndarray, np.nd
     return laplacian, degree, stationary
 
 
-def random_walk_laplacian(graph: nx.Graph) -> np.ndarray:
-    adjacency = nx.to_numpy_array(graph, dtype=float)
-    degree = adjacency.sum(axis=1)
-    if np.any(degree <= 0.0):
-        raise ValueError("graph must have no isolated vertices")
-    transition = adjacency / degree[:, None]
-    return np.eye(adjacency.shape[0]) - transition
-
-
 def spectral_gap(laplacian: np.ndarray) -> float:
     eigenvalues = np.linalg.eigvalsh(laplacian)
     positive = eigenvalues[eigenvalues > 1e-12]
@@ -64,10 +55,6 @@ def crw_trajectory(
     trajectory = root_degree[:, None] * (eigenvectors @ (decay * coefficients[:, None]))
     trajectory = np.clip(trajectory, 0.0, None)
     return trajectory / trajectory.sum(axis=0, keepdims=True)
-
-
-def target_curve(trajectory: np.ndarray, target: int) -> np.ndarray:
-    return trajectory[target]
 
 
 def semantic_metrics(

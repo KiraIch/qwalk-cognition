@@ -9,6 +9,8 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{../report/figures/}}
 
 \newcommand{\HT}{\mathrm{HT}}
 \newcommand{\HTp}{\mathrm{HT}^{+}}
@@ -16,7 +18,7 @@
 
 \title{Quantum Walk Search as a Model of Cognitive Search}
 \subtitle{From Marked Vertices to Quantum Cognition}
-\author{[Student Name] \quad [Student ID]}
+\author{ChiaAn Lin}
 \institute{EE5105 Special Topics in Quantum Information Science\\Prof. Shih-Han Hung}
 \date{Fall 2026}
 
@@ -28,7 +30,7 @@
 
 \begin{frame}{Takeaway}
   \begin{itemize}
-    \item QIS core: AGJK finds marked vertices on any graph in $\Otil(\sqrt{\HT})$ time.
+    \item QIS core: AGJK finds marked vertices for any reversible Markov chain in $\Otil(\sqrt{\HT})$ time.
     \item Cognitive mapping: marked vertices are target memories or decision alternatives.
     \item Question: how do topology, marked-set structure, and decoherence change the advantage?
   \end{itemize}
@@ -103,11 +105,11 @@
 
 \begin{frame}{Experimental setup}
   \begin{itemize}
-    \item Graphs: complete, cycle, 2D grid, hypercube, random regular, barbell.
+    \item Graphs: complete, cycle, 2D grid, hypercube, barbell, AGJK adversarial torus, Watts--Strogatz, Barab\'asi--Albert.
     \item Semantic graph: hand-built 19-node toy network.
-    \item Decision graphs: line and multi-branch.
+    \item Decision graph: multi-branch hub graph with coupled options.
     \item Marked sets: single, independent, clustered, option sets.
-    \item Metrics: $T_q$, $p_{\max}$, $T_c$, speedup, choice probability, response time.
+    \item Metrics: $T_q$, $p_{\max}$, $\HT$, $\HTp$, speedup, choice probability, detection probability.
   \end{itemize}
 \end{frame}
 
@@ -115,18 +117,19 @@
 
 \begin{frame}{Scaling}
   \begin{itemize}
-    \item Classical versus quantum search time on at least two graph families.
-    \item Fit $T\sim N^\alpha$ and compare with $\sqrt{\HT}$.
-    \item Figure placeholder: classical and quantum scaling curves.
+    \item Four graph families (E1) plus small-world and scale-free graphs (E6).
+    \item $T_q\sim\HT^{0.44\text{--}0.52}$; pooled E6 exponent $0.52$.
   \end{itemize}
+  \centering\includegraphics[height=0.55\textheight]{fig_e1_scaling.pdf}
 \end{frame}
 
 \begin{frame}{Multiple marked vertices}
   \begin{itemize}
     \item Compare single, independent, and clustered marked sets.
-    \item Look for the $\HTp$ penalty in success probability versus time.
-    \item Figure placeholder: success probability curves.
+    \item Every sampled independent set is easier than every sampled clustered set.
+    \item $\HTp/\HT$ grows only on the adversarial torus (up to $8.8$).
   \end{itemize}
+  \centering\includegraphics[height=0.55\textheight]{fig_e2_success.pdf}
 \end{frame}
 
 \begin{frame}{Semantic search and decoherence}
@@ -170,7 +173,7 @@
   \begin{itemize}
     \item Ambainis, Gily\'en, Jeffery, Kokainis, arXiv:1903.07493 (2019).
     \item Chen, Ferro, Sornette, PLoS ONE 17(8), e0273551 (2022).
-    \item Huang, Busemeyer, ICCM 2022.
+    \item Huang, Busemeyer, PsyArXiv preprint (2022).
     \item Pavone, Faro, Mathematics 13(19), 3171 (2025).
   \end{itemize}
 \end{frame}

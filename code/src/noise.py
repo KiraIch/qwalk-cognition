@@ -211,7 +211,9 @@ def detection_option_curve(
     Returns an array of shape (max_steps + 1, n_options) whose row T is the
     probability of having chosen each option by a forced readout at T. With
     final_readout=False only intermediate measurements count, so each column
-    is non-decreasing (a first-passage distribution). Option sets must be
+    is non-decreasing (a first-passage distribution); row T then includes the
+    measurement made on the state at time T, matching the classical
+    absorbing_option_curve convention P(tau <= T). Option sets must be
     disjoint.
     """
     if not 0.0 <= measurement_probability <= 1.0:
@@ -232,7 +234,10 @@ def detection_option_curve(
     found = np.zeros(len(options))
     curve = np.zeros((max_steps + 1, len(options)))
     curve[0] = per_option(pure_positions[0]) if final_readout else 0.0
-    for step in range(max_steps):
+    # Without a final readout, row T must also count the measurement made on
+    # the state at time T, so one extra iteration is needed for row max_steps.
+    n_iterations = max_steps if final_readout else max_steps + 1
+    for step in range(n_iterations):
         new_q = np.zeros_like(q)
         new_q0 = (1.0 - measurement_probability) * q0
         if max_steps >= 2:
@@ -243,11 +248,14 @@ def detection_option_curve(
         if q0 > 0.0:
             landing += q0 * pure_positions[step]
         found += measurement_probability * per_option(landing)
+        if not final_readout:
+            curve[step] = found
+            if step == max_steps:
+                break
         new_q[:, 1] += measurement_probability * np.where(unmarked, landing, 0.0)
         q0 = new_q0
         q = new_q
         if not final_readout:
-            curve[step + 1] = found
             continue
         readout = q0 * pure_positions[step + 1]
         if q[:, 1:].any():

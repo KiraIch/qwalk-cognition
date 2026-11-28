@@ -95,7 +95,7 @@ $D(s)$.
 
 Algorithm~1 of AGJK prepares $\lvert\bar0\rangle\lvert\sqrt{\pi}\rangle$,
 applies $W(s)$ for $t$ steps, and measures the marking ancilla. If the ancilla
-is $1$, a position measurement returns a candidate marked vertex. The key
+is $1$, a position measurement returns a candidate marked vertex. Here $\Pi_M=\sum_{x\in M}\lvert x\rangle\langle x\rvert$ projects the position register onto the marked set, so $I\otimes\Pi_M$ acts on the full space. The key
 numerical object is the lower bound
 \begin{equation}
   q_t(s)=\left\lVert\Pi_M T_t(D(s))\lvert\sqrt{\pi}\rangle\right\rVert^2
@@ -120,11 +120,11 @@ numerical content of Conjecture~3 of AGJK without assuming it.
 For completeness, the proved AGJK algorithm combines the interpolated walk with
 quantum fast-forwarding and runs in time
 \begin{equation}
-  O\!\left(S\sqrt{\log\HT}
-  +\sqrt{\HT}(U+C)\sqrt{\log\HT\log\log\HT}\right),
+  O\!\left(\mathsf{S}\sqrt{\log\HT}
+  +\sqrt{\HT}(\mathsf{U}+\mathsf{C})\sqrt{\log\HT\log\log\HT}\right),
   \label{eq:agjk-theorem}
 \end{equation}
-where $S$, $U$, and $C$ are the costs of setup, update, and checking. We cite
+where $\mathsf{S}$, $\mathsf{U}$, and $\mathsf{C}$ are the costs of setup, update, and checking. We cite
 \eqref{eq:agjk-theorem} as the theoretical guarantee; our experiments use the
 simpler Algorithm~1.
 
@@ -138,7 +138,7 @@ $x$ and let $R_x=\lvert\bar0\rangle\lvert x\rangle$ be the reset state. The
 one-step channel is
 \begin{equation}
   \rho_{t+1}
-  =W(0)\left[(1-p)\rho_t+p\sum_xR_x\langle R_x|\rho_t|R_x\rangle\langle R_x|\right]W(0)^\dagger .
+  =W(0)\left[(1-p)\rho_t+p\sum_x\operatorname{Tr}(\Pi_x\rho_t)\,\lvert R_x\rangle\langle R_x\rvert\right]W(0)^\dagger .
   \label{eq:measurement-channel}
 \end{equation}
 For $p=0$ this is the pure quantum walk. For $p=1$ the state is reset to a
@@ -163,10 +163,11 @@ precomputed marked masses. The details are in \cref{app:measurement}.
 
 For the semantic experiment we use the symmetric normalized Laplacian
 \begin{equation}
-  L_{\mathrm{sym}}=I-D^{-1/2}AD^{-1/2}
+  L_{\mathrm{sym}}=I-\mathrm{Deg}^{-1/2}A\,\mathrm{Deg}^{-1/2}
 \end{equation}
+where $\mathrm{Deg}$ is the diagonal degree matrix of the adjacency matrix $A$,
 and the random-walk generator
-$L_{\mathrm{rw}}=I-D^{-1}A$. The CTQW and CRW are
+$L_{\mathrm{rw}}=I-\mathrm{Deg}^{-1}A$. The CTQW and CRW are
 \begin{equation}
   \lvert\psi(t)\rangle=e^{-iL_{\mathrm{sym}}t}\lvert c\rangle,
   \qquad
@@ -174,7 +175,7 @@ $L_{\mathrm{rw}}=I-D^{-1}A$. The CTQW and CRW are
   \label{eq:ctqw-crw-theory}
 \end{equation}
 where $c$ is the cue vertex. The eigenvalues of $L_{\mathrm{sym}}$ and
-$L_{\mathrm{rw}}$ coincide, so comparing at $\tau=\lambda_1t$ aligns the two
+$L_{\mathrm{rw}}$ coincide, so comparing at $\tau=\Delta t$ aligns the two
 relaxation scales. The target activation is
 $p_T(t)=\lvert\langle T\vert\psi(t)\rangle\rvert^2$ for CTQW and
 $p_T(t)=\rho_T(t)$ for CRW.

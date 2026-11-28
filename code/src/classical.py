@@ -75,7 +75,12 @@ def monte_carlo_hitting_time(
     marked = np.asarray(sorted(set(int(x) for x in marked)), dtype=int)
     n = P.shape[0]
     rng = np.random.default_rng(seed)
-    current = rng.choice(n, size=n_samples, p=stationary_distribution(P))
+    # Start from pi conditioned on X_0 not in M, matching mean_hitting_time.
+    start = stationary_distribution(P).copy()
+    start[marked] = 0.0
+    if start.sum() <= 0.0:
+        raise ValueError("marked set must not cover the whole graph")
+    current = rng.choice(n, size=n_samples, p=start / start.sum())
     hit_times = np.full(n_samples, np.nan)
     active = np.ones(n_samples, dtype=bool)
     cumulative = np.cumsum(P, axis=1)

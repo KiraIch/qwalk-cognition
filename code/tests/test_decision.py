@@ -89,6 +89,14 @@ def test_detection_option_curve_limits():
     assert np.all(found <= by_option + 1e-12)
 
 
+def test_detection_option_curve_without_readout_matches_classical_at_p1():
+    P, options, nodes, initial, positions, success, pure_positions, pure_success = _decision_setup()
+    steps = positions.shape[1] - 1
+    found = detection_option_curve(1.0, steps, positions, pure_positions, options, final_readout=False)
+    classical = absorbing_option_curve(P, options, initial, steps)
+    assert np.allclose(found, classical, atol=1e-12)
+
+
 def test_detection_option_curve_rejects_overlapping_options():
     P, options, nodes, initial, positions, success, pure_positions, pure_success = _decision_setup(steps=5)
     with pytest.raises(ValueError):
