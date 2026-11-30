@@ -302,7 +302,7 @@ def plot_e3_semantic(
                 zorder=3,
             )
         axis.set_title(f"Cue {cue_name} to {target_name} (distance {distance})")
-        axis.set_xlabel(r"$\tau = \lambda_1 t$")
+        axis.set_xlabel(r"$\tau = \Delta\, t$")
         axis.set_ylabel("target activation $p_T$")
         axis.legend(frameon=False)
 

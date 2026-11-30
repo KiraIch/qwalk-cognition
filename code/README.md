@@ -50,6 +50,8 @@ mamba activate qwalk-cognition
 
 Alternatively, use `pip install -r requirements.txt` in an existing environment.
 
+`make report` (and `make all`) also needs the LaTeX engine `tectonic` (`brew install tectonic`).
+
 Run the tests from this directory:
 
 ```bash
