@@ -4,12 +4,11 @@
 \subsection{From walk objects to cognitive quantities}
 \label{sec:cognitive-mapping}
 
-The model treats a graph as a semantic or decision network and the walk as a
-deliberation process. \Cref{tab:mapping} lists the correspondence. The mapping
-is deliberately minimal: every cognitive quantity is a statistic of the walk,
-so the model can be simulated and compared with a classical baseline; its
-parameters ($s$, $\eta$, $p$, the coupling weight, and the deadline) are set in
-advance rather than fitted to data.
+The search core of \cref{sec:theory} is reused as a process model of cognitive
+search: a graph is a semantic or decision network and the walk is a
+deliberation process (\cref{tab:mapping}). Every cognitive quantity is a
+statistic of the walk, and the parameters ($s$, $\eta$, $p$, the coupling
+weight, the deadline) are set in advance rather than fitted.
 
 \begin{table}[t]
   \centering
@@ -18,19 +17,15 @@ advance rather than fitted to data.
     \toprule
     Walk object & Cognitive interpretation \\
     \midrule
-    Vertex $x\in V$ & concept, evidence state, or option \\
-    Edge $(x,y)\in E$ & semantic association or evidence transition \\
+    Vertex $x\in V$, edge $(x,y)$ & concept or option, association \\
     Marked set $M$ & target memory or decision boundary \\
-    Initial state $\lvert\psi_0\rangle$ & cue, question, or initial attention \\
     Unitary $W(s)$ or $e^{-iLt}$ & deliberation / evidence accumulation \\
     Measurement & committing to an answer or decision \\
     $p_M(t)$ & target activation or success probability \\
     $T_q=\arg\max_t p_M(t)$ & response time at peak evidence \\
-    First threshold crossing & response time under a deadline \\
     $P_i$ for option sets $M_i$ & choice probability \\
     $\HT$, $\HTp$ & expected search difficulty, context difficulty \\
-    Spectral gap $\Delta$ & deliberation / relaxation speed \\
-    Interpolation $s$ & commitment or absorption strength \\
+    Laplacian spectral gap $\Delta$ & deliberation time unit (CRW relaxation rate) \\
     Measurement rate $p$ & introspection or noise level \\
     \bottomrule
   \end{tabular}
@@ -40,39 +35,63 @@ advance rather than fitted to data.
   \label{tab:mapping}
 \end{table}
 
+\subsection{A worked example: word retrieval in a semantic network}
+\label{sec:cognitive-example}
+
+\Cref{fig:semantic-example} makes the mapping concrete. The graph is a
+hand-built toy network of $19$ concepts in three communities (animals,
+vehicles, instruments) joined by the bridge concepts \texttt{bird} and \texttt{airplane}; it is
+illustrative and not derived from behavioral data. A participant is given the
+cue \texttt{animal} and must retrieve a target concept. The cue is the start
+vertex, each association is an edge, and the target is the marked vertex.
+The classical walk models retrieval as random association steps, and the
+quantum walk on the same graph (CTQW, \cref{sec:results-e3}) gives an activation
+profile $p_M(t)$ for the target.
+
+Two targets differ only in graph distance from the cue. \texttt{dog} is a
+neighbor (distance $1$); \texttt{violin} lies in another community and is
+reached only through the bridge (distance $4$). Over the window $\tau\le8$ the
+classical walk has the larger activation area for \texttt{dog} ($0.579$ versus
+$0.481$), while the quantum walk has the larger area for \texttt{violin}
+($0.360$ versus $0.323$). The prediction is therefore about distance: a
+quantum-walk retrieval process should help most for remote, cross-category
+targets, and a classical one for close associates. The example illustrates the
+mapping of \cref{tab:mapping}; it does not show that retrieval is quantum, and
+the area differences are small and untested for significance.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{figures/fig_semantic_example.pdf}
+  \caption{The toy semantic network used for the worked example and for E3.
+  The cue \texttt{animal} (navy) starts the walk; \texttt{dog} (green) is the
+  near target at distance $1$ and \texttt{violin} (orange) the far target at
+  distance $4$ in another community. The dashed orange edges pass through the
+  bridge word \texttt{bird}.}
+  \label{fig:semantic-example}
+\end{figure}
+
 \subsection{Modeling assumptions}
 \label{sec:cognitive-assumptions}
 
-We make five assumptions explicit.
+We make three assumptions explicit.
 \begin{enumerate}[leftmargin=1.4em]
   \item \textbf{Process level.} The model describes the statistics of a search
-  or decision process. It does not claim that the brain implements a quantum
-  walk or a unitary circuit.
-  \item \textbf{Interference as multiple paths.} Quantum interference stands
-  for the interaction of multiple evidence paths or semantic associations. The
-  phase structure is a modeling device, not a physiological statement.
+  or decision process, not a brain that implements a quantum walk; the phase
+  structure is a modeling device for interacting evidence paths.
   \item \textbf{Classical baseline.} The baseline is a Markov random walk on
-  the same graph with the same initial distribution and the same marked set.
-  This isolates the effect of interference from the effect of graph structure.
-  \item \textbf{Defined, not fitted, statistics.} Response time, choice
-  probability, target activation, entropy, and radius are defined from the walk
-  statistics. We do not fit behavioral data in this paper.
-  \item \textbf{Graph as prior.} The graph encodes the semantic or decision
-  prior. Changing edges or weights changes the predicted context effects.
+  the same graph with the same initial distribution and marked set, which
+  isolates interference from graph structure.
+  \item \textbf{Defined, not fitted.} Response time, choice probability, and
+  activation are defined from the walk statistics; no behavioral data are fitted.
 \end{enumerate}
 
 \subsection{Response time and choice probability}
 \label{sec:cognitive-rt}
 
-For a single target, the activation curve is $p_M(t)$. We use two response-time
-definitions. The \emph{peak time} is
-$T_q=\arg\max_{t\ge1}p_M(t)$, the time at which the evidence for the target is
-strongest. The \emph{threshold time} is the first $t$ with
-$p_M(t)\ge\theta$, where $\theta$ is a decision threshold. The threshold
-definition is closer to a deadline experiment; the peak definition is closer to
-an unconstrained search. For decoherence we report the peak success
-probability, the success averaged over a uniform deadline, and the probability
-that a measurement has already detected the target by the deadline.
+For a single target, the activation curve is $p_M(t)$, with peak time
+$T_q=\arg\max_{t\ge1}p_M(t)$ (unconstrained search) or threshold time, the
+first $t$ with $p_M(t)\ge\theta$ (deadline experiment). For decoherence we
+also report deadline-averaged and detection-by-deadline success.
 
 For multiple option sets $M_1,\dots,M_k$, the option probabilities at time $t$
 are
@@ -84,30 +103,18 @@ are
 where $T$ is the decision time. Because $P_i(t)$ oscillates, $T$ must come
 from a phase-free stopping rule (a random stopping time or a measurement that
 detects an option, \cref{sec:methods-decision}); a first-threshold rule makes
-the choice depend on the oscillation phase. The choice entropy
-$-\sum_iP_i\log P_i$ measures how concentrated the choice distribution is. A
-uniform distribution gives maximal entropy; a strong context effect gives low
-entropy and a large $\max_iP_i-1/k$ bias.
+the choice depend on the oscillation phase.
 
 \subsection{Similarity and context effects}
 \label{sec:cognitive-context}
 
 The decision experiments manipulate similarity by coupling two branches at
-matching depths with weight $c$. A large $c$ means that the two options are
-strongly associated: a walker can move between them without returning to the
-hub. In a classical random walk this mainly redistributes probability among
-the coupled options; on a symmetric graph the classical choice is unchanged.
-In a quantum walk the coupling changes the interference pattern, so the
-uncoupled option gains share. This is a
-model-level analogue of the similarity effect: the choice
-probability of an option depends on the presence and similarity of the other
-options, not only on its own value.
-
-The semantic experiments manipulate distance in the same spirit. A cue and a
-target in the same community are close in the graph; a cross-community target
-requires a longer path. The CTQW and CRW are expected to differ most when the
-target is far from the cue, because the quantum walk maintains coherent
-amplitude across several paths while the classical walk relaxes locally.
+matching depths with weight $c$. On a symmetric graph a classical walk only
+redistributes probability among the coupled options, so the classical choice is
+unchanged; in a quantum walk the coupling changes the interference pattern and
+the uncoupled option gains share, a model-level analogue of the similarity
+effect. The semantic experiment manipulates graph distance in the same spirit:
+CTQW and CRW should differ most for a target far from the cue.
 
 \subsection{Testable predictions}
 \label{sec:cognitive-predictions}
@@ -117,16 +124,14 @@ principle, behaviorally.
 \begin{enumerate}[leftmargin=1.4em]
   \item For well-connected graphs and a single target, quantum search time
   scales as $\sqrt{\HT}$ and beats the classical baseline.
-  \item Independent target sets are easier than clustered ones; a
-  large $\HT^+$ penalty requires a structured marked set rather than clustering
-  alone.
-  \item Semantic distance changes early activation; the quantum walk has a
-  higher early AUC for far targets, while the classical walk has a higher
-  early AUC for near targets.
+  \item Independent target sets are easier than clustered ones; a large $\HTp$
+  penalty requires a structured marked set rather than clustering alone.
   \item Coherence and measurement trade off: the pure walk has the highest
   timed peak, while a partially measured walk that can stop on detection finds
   extended (clustered) targets faster than both the pure and the classical
   walk at moderate deadlines.
+  \item Semantic distance changes early activation: the quantum walk has a
+  higher early AUC for far targets, the classical walk for near targets.
 \end{enumerate}
 These predictions are model-level. Confirming them numerically does not show
 that human cognition is quantum; it shows that the quantum-walk model makes

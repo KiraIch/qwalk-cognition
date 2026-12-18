@@ -1,47 +1,56 @@
 \section{Introduction}
 \label{sec:introduction}
 
+Search for a marked vertex on a graph is a basic primitive of quantum walk
+algorithms. A classical random walk started from its stationary distribution
+reaches a marked set $M$ in an expected $\HT$ steps, the hitting time.
+Szegedy showed that a quantum walk \emph{detects} whether a marked vertex
+exists in $O(\sqrt{\HT})$ steps \citep{szegedy2004}, but measuring the final
+state need not \emph{find} one \citep{agjk2019}. Closing this detection--finding
+gap is harder when several vertices are marked: the interpolated-walk algorithm
+of Krovi et al.\ \citep{krovi2016} finds a
+marked vertex in time $O(\sqrt{\HTp})$, where the extended hitting time $\HTp$
+equals $\HT$ for one marked vertex but can be much larger for several.
+Ambainis, Gily\'en, Jeffery, and Kokainis (AGJK) construct
+marked sets with $\HTp\gg\HT$, so the earlier guarantee can be far from
+optimal, and give a proved algorithm that finds a marked vertex in
+$\widetilde O(\sqrt{\HT})$ time on any graph \citep{agjk2019}. They also state a
+conjecture that the simpler interpolated-walk algorithm, run directly for
+$O(\sqrt{\HT})$ steps, already succeeds. How $\HTp$ behaves, and whether the
+simple algorithm is slowed by it, are questions that numerics can probe.
+
+Marked-vertex search is also a natural process model of cognitive search.
 Quantum cognition models judgment, memory, and decision making with the
-mathematical structure of quantum probability. It does not claim that the brain
-is a quantum computer. Instead, it uses Hilbert spaces, superposition, and
-interference to capture contextuality, order effects, and evidence accumulation
-that classical probability handles awkwardly \citep{pothos2022,busemeyer2024}.
-Quantum walks are a natural process-level ingredient: a walker on a semantic or
+mathematical structure of quantum probability, without claiming that the brain
+is a quantum computer; it uses Hilbert spaces, superposition, and interference
+to capture contextuality, order effects, and evidence accumulation that
+classical probability handles awkwardly \citep{pothos2022,busemeyer2024}.
+Quantum walks enter as a process-level ingredient: a walker on a semantic or
 decision graph represents unfolding evidence, a marked vertex represents a
 target memory or an option, and the walk's statistics define response times and
-choice probabilities \citep{chen2022,huang2022,pavone2025}.
-
-The missing link is algorithmic structure. The quantum-walk literature on
-search focuses on worst-case query and time complexity: given a graph and a
-marked set, how quickly can one detect or find a marked vertex? The quantum
-cognition literature focuses on explaining behavioral signatures. The two
-bodies of work meet mostly through the metaphor that a quantum walk is an
-evidence accumulator. The marked-vertex search problem itself---especially its
-behavior with multiple marked vertices---is rarely used as a formal model of
+choice probabilities \citep{chen2022,huang2022,pavone2025}. Multiple marked
+vertices map onto cognitive search with several targets and onto
+multi-alternative choice, where similar options compete and context changes the
+choice distribution. The marked-vertex search problem itself, especially its
+behavior with multiple marked vertices, is rarely used as a formal model of
 cognitive search.
 
-This project uses the Ambainis--Gily\'en--Jeffery--Kokainis (AGJK) algorithm as
-the technical core \citep{agjk2019}. AGJK gives a quantum walk algorithm that
-finds a marked vertex on an arbitrary graph, for an arbitrary marked set, with
-a quadratic speedup over the classical hitting time up to logarithmic factors.
-It also isolates the extended hitting time $\HT^+$, which can be much larger
-than $\HT$ when there are multiple marked vertices. That structure maps
-naturally onto cognitive search with several targets and onto multi-alternative
-choice, where similar options compete and context changes the choice
-distribution.
-
-We ask three questions.
+We ask three questions, algorithmic ones first.
 \begin{enumerate}[leftmargin=1.4em]
-  \item \textbf{Mapping.} How do $\HT$, $\HT^+$, the spectral gap, and the
-  success probability map onto response time, choice probability, and
-  deliberation speed on a semantic or decision graph?
   \item \textbf{Structure.} How do the number and arrangement of marked
-  vertices---single, independent, clustered---change the quantum versus
-  classical search time and success probability? Can $\HT^+$ formalize
-  multi-alternative decision difficulty and context effects?
-  \item \textbf{Noise.} How does partial measurement or decoherence erode the
-  quantum advantage, and is there an optimal ``introspection'' level that
-  maximizes success probability or decision speed?
+  vertices (single, independent, clustered, adversarial) change the quantum
+  versus classical search time and success probability? Does the quantum
+  search time follow $\sqrt{\HT}$ across graph families, and when is
+  $\HTp\gg\HT$ in practice? Is the simple interpolated-walk algorithm slowed
+  by a large $\HTp$?
+  \item \textbf{Measurement.} How does partial measurement of the walk affect
+  detection and finding? When does measurement help, and is there an optimal
+  measurement rate?
+  \item \textbf{Application.} How do $\HT$, $\HTp$, the Laplacian spectral
+  gap $\Delta$, and the success probability map onto response time, choice
+  probability, and deliberation speed on a semantic or decision graph, and can
+  marked-set structure of the $\HTp$ type, together with the readout rule,
+  describe multi-alternative decision difficulty and context effects?
 \end{enumerate}
 
 \Cref{fig:architecture} summarizes the three layers of the project: the QIS
@@ -58,27 +67,35 @@ core, the graph model, and the cognitive quantities derived from the walk.
 \end{figure}
 
 The project makes four contributions. First, we implement the Szegedy walk,
-the interpolated walk $W(s)$, and the AGJK extended hitting time, and we verify
-the $\widetilde O(\sqrt{\HT})$ scaling numerically on complete graphs, cycles,
-grids, and hypercubes, and on small-world and scale-free graphs. Second, we
-compare single, independent, and clustered marked sets. Every sampled
-independent set is easier than every sampled clustered set, while clustered sets can be easier or
-harder than a single target depending on their placement. The extended
-hitting time exceeds the classical one substantially only in special
-arrangements: it grows with size only for the adversarial periodic construction
-of AGJK, and a moderate gap of $2.9$ appears for one independent set on a
-barbell graph. Third, we build a semantic graph and a multi-branch decision graph and
-turn the walk statistics into target activation, response time, and choice
-probability. Fourth, we add a partial-measurement model and show that
-single-deadline comparisons are dominated by the phase of the quantum
-oscillation. With deadline-free readouts, the pure walk keeps the highest timed
-peak, while at moderate deadlines an intermediate measurement rate that can
-stop the search finds clustered targets faster than both the pure quantum and
-the classical walk.
+the interpolated walk $W(s)$, and the AGJK extended hitting time, and we observe
+$T_q\sim\HT^{0.44\text{--}0.52}$, consistent with $O(\sqrt{\HT})$, on complete
+graphs, cycles, grids, and hypercubes, and on small-world and scale-free graphs.
+Only the simple interpolated-walk algorithm is simulated, not the proved
+fast-forwarding algorithm. Second, we
+compare single, independent, and clustered marked sets and compute $\HTp$.
+Every sampled independent set is easier than every sampled clustered set, while
+clustered sets can be easier or harder than a single target depending on their
+placement. The extended hitting time exceeds the classical one substantially
+only in special arrangements: it grows with size only for the adversarial
+periodic construction of AGJK, and a moderate gap of $2.9$ appears for one
+independent set on a barbell graph. On the adversarial torus at the one size
+where we simulate the walk ($L=18$), the interpolated walk reaches
+$p_{\max}=0.978$ at $t=6\approx1.9\sqrt{\HT}$; at this size $\sqrt{\HT}$ and
+$\sqrt{\HTp}$ differ only by a factor $2.4$, so this single point is consistent
+with AGJK's conjecture but cannot separate the two scalings. Third, we add a
+partial-measurement model and show that single-deadline comparisons are
+dominated by the phase of the quantum oscillation. With deadline-free
+readouts, the pure walk keeps the highest timed peak, while at moderate
+deadlines an intermediate measurement rate that can stop the search finds
+clustered targets faster than both the pure quantum and the classical walk.
+Fourth, as an application, we build a semantic graph and a multi-branch
+decision graph and turn the walk statistics into target activation, response
+time, and choice probability.
 
 The paper is organized as follows. \Cref{sec:background} reviews classical and
-quantum walks and the quantum cognition literature. \Cref{sec:theory} collects
-the formal definitions and the AGJK results we use. \Cref{sec:cognitive-model}
-states the cognitive mapping and its assumptions. \Cref{sec:methods} describes
-the graph families, protocols, and metrics. \Cref{sec:results} reports E1--E6.
-\Cref{sec:discussion} discusses interpretation, limitations, and future work.
+quantum walks, the detection--finding gap, and the quantum cognition
+literature. \Cref{sec:theory} collects the formal definitions and the AGJK
+results we use. \Cref{sec:cognitive-model} states the cognitive mapping and its
+assumptions. \Cref{sec:methods} describes the graph families, protocols, and
+metrics. \Cref{sec:results} reports E1--E6. \Cref{sec:discussion} discusses
+interpretation, limitations, and future work.

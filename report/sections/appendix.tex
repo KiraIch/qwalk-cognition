@@ -125,6 +125,23 @@ hitting time grows only linearly.
   \label{tab:e2-full}
 \end{table}
 
+\section{Semantic activation details (E3)}
+\label{app:e3}
+
+The toy semantic graph has Laplacian spectral gap $\Delta=0.0333$, so the CRW
+relaxation time is $1/\Delta=30.0$ time units. Peaks are taken over $\tau\le50$. For the near
+target \texttt{dog} the CRW peaks early, at $0.158$ with $\tau=0.13$, and then
+decays to its stationary value $0.061$. The CTQW peak is larger and later,
+$0.337$ at $\tau=47.5$. Extending the window to $\tau\le200$ leaves the peak
+height at $0.337$, but a nearly equal later recurrence can become the maximum
+(e.g.\ $\tau=96.2$ for $\tau\le100$), so the CTQW peak time is not a meaningful
+response time. For the far target \texttt{violin} the CTQW peaks at
+$0.268$ with $\tau=19.3$. The CRW has no interior peak: it rises monotonically
+to its stationary value $\pi_{\text{violin}}=0.0455$, which is reached by
+$\tau\approx 8$. Because a CTQW peak is the largest of many recurrences and
+depends on the window, the AUC over $\tau\le8$ is the comparison used in the
+main text.
+
 \section{Reproducibility}
 \label{app:reproducibility}
 

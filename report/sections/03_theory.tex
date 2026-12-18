@@ -21,9 +21,10 @@ vector $\sqrt{\pi}$ is a left eigenvector with eigenvalue $1$. The Szegedy walk
 The following standard spectral fact is used repeatedly. If
 $D=\sum_k\lambda_k|v_k\rangle\langle v_k|$, then the nontrivial eigenvalues of
 $W(P)$ are $e^{\pm i\theta_k}$ with $\lambda_k=\cos\theta_k$, and the
-corresponding eigenvectors lie in the span of
-$\{\lvert\bar0\rangle\lvert x\rangle\}_{x\in V}$ and its image under $V(P)$.
-This is the Szegedy spectral lemma; we use it as a statement and do not
+corresponding eigenvectors lie in the invariant subspace spanned by
+$\{\lvert\bar0\rangle\lvert x\rangle\}_{x\in V}$ together with its image under
+$W(P)$, equivalently under $V^\dagger(P)\,\mathrm{Shift}\,V(P)$. This is the
+Szegedy spectral lemma \citep{szegedy2004}; we use it as a statement and do not
 reprove it.
 
 \subsection{Classical and extended hitting times}
@@ -53,19 +54,59 @@ where $D(s)=\sum_k\lambda_k(s)|v_k(s)\rangle\langle v_k(s)|$ and
 $\lambda_n(s)=1$. For a single marked vertex, $\HTp=\HT$. For multiple marked
 vertices, \eqref{eq:ht-plus-theory} can be much larger than \eqref{eq:ht-spectral}.
 
-The canonical example is an $N\times N$ torus with marked set
+\paragraph{What $\HTp$ is and why $\HT(s)\to\HTp$.}
+Here $\HTp$ is by definition the limit of $\HT(s)$ as $s\to1$; the question is
+why this limit differs from $\HT=\HT(1)$. At $s=1$ every marked vertex is
+absorbing, so $D(1)$ has the eigenvalue $1$ with multiplicity $\lvert M\rvert$,
+and the spectral form \eqref{eq:ht-spectral} sums over the remaining
+$n-\lvert M\rvert$ eigenvalues only. For $s<1$ the chain $P(s)$ is ergodic, so
+$D(s)$ has the eigenvalue $1$ once and \eqref{eq:ht-plus-theory} keeps $n-1$
+terms. By continuity of the spectrum, $\lvert M\rvert-1$ eigenvalues
+$\lambda_k(s)$ tend to $1$ as $s\to1$; these are the modes that the classical
+formula discards, and with $\lvert M\rvert=1$ there are none, which is why
+$\HTp=\HT$. This is our reading of the definitions; AGJK define $\HTp$ as the
+limit and state $\HTp=\HT$ for one marked vertex \citep{agjk2019}. Operationally,
+$\HT$ measures the time to reach \emph{some} marked vertex, whereas $\HTp$ also
+charges for the slow modes that distinguish marked vertices from one another.
+Krovi et al.'s algorithm samples from the stationary distribution restricted to
+$M$, a harder task than finding any marked vertex, and this is why its time
+$O(\sqrt{\HTp})$ can be far from optimal \citep{agjk2019}.
+
+\paragraph{The adversarial torus.}
+The canonical example is an $L\times L$ torus with $N=L^2$ vertices (AGJK write
+$N$ for the side length) and marked set
 \begin{equation}
   M=M_1\cup M_2,\qquad
   M_1=\{(j_1d_1,j_2d_1):0\le j_1,j_2<k_1\},\quad
-  M_2=\{(j_1d,j_2d):0\le j_1,j_2<N/d\},
+  M_2=\{(j_1d,j_2d):0\le j_1,j_2<L/d\},
   \label{eq:adversarial-set}
 \end{equation}
-with $d_1\mid d\mid N$ and the scale separation of AGJK. The set $M_1$ is a
-dense cluster and $M_2$ is a sparse periodic grid. For suitable parameters,
-$\HT=\widetilde O(d^2)$ while $\HTp=\Omega(N^2)$; this is AGJK's asymptotic
-statement. Our numerics ($L=18$--$36$) can show growth of $\HTp/\HT$ but cannot
-establish the asymptotic rate. The large gap comes from the
-periodic structure, not from the mere fact that $|M|>1$.
+with (C1) $k_1d_1=o(L)$, (C2) $L=o(k_1d)$, (C3) $d^2\log d=o(L^2)$, and (C4)
+$d_1\mid d\mid L$. The set $M_1$ is a dense cluster and $M_2$ is a sparse
+periodic grid. For these parameters AGJK prove $\HT=O(d^2\log d)=o(\HTp)$ and
+$\HTp=\Omega(L^2)$ (their Lemma~2). The large gap comes from the periodic
+structure, not from the mere fact that $|M|>1$.
+
+\paragraph{Parameters used, and how far they are from Lemma~2.}
+We use $(d_1,k_1,d)=(1,7,3)$, $(1,9,4)$, $(1,11,5)$, $(1,15,6)$ for
+$L=18,24,30,36$; the last reproduces AGJK's Figure~1. Condition (C4) holds
+exactly. Conditions (C1)--(C3) are asymptotic, and (C1) forces $m=o(L^2)$,
+that is $p_M\to0$, whereas our $p_M$ stays between $0.16$ and $0.24$. AGJK's own
+large example (their Example~4.1: $d_1=1$, $k_1=1536$, $d=9$, side length
+$4608$) has $\HT\approx163$ and $\HTp\approx1.0\cdot10^{7}$, a far larger gap.
+Our sizes therefore show the onset of the effect, not the asymptotic regime,
+and $L=18$--$36$ can show growth of $\HTp/\HT$ but cannot establish its
+asymptotic rate.
+
+The mechanism is as follows. Almost all marked vertices lie in the small
+cluster $M_1$, so the uniform superposition over $M$ is concentrated far from a
+typical starting vertex, at distance $\Omega(L)$, and any algorithm that
+produces it needs $\Omega(L)$ steps. The classical walk, in contrast, only has to
+hit the sparse lattice $M_2$: identifying vertices modulo $d$ turns this into a
+single-target problem on a $d\times d$ torus, so $\HT=O(d^2\log d)$ regardless of
+$M_1$. $\HTp$ captures the first cost, $\HT$ the second. AGJK's lower bound on
+$\HTp$ is driven by the first Fourier mode of $M$ (their Lemma~1), which is
+large precisely when $M$ is concentrated in a small region.
 
 \subsection{Interpolated walk and the numerical AGJK protocol}
 \label{sec:theory-interpolated}
@@ -105,28 +146,71 @@ numerical object is the lower bound
   \label{eq:chebyshev}
 \end{equation}
 where $T_t$ is the Chebyshev polynomial of the first kind. The identity behind
-\eqref{eq:chebyshev} is
+\eqref{eq:chebyshev} is AGJK's Lemma~4:
 \begin{equation}
   \Pi_0W^t(s)\Pi_0
   =\lvert\bar0\rangle\langle\bar0\rvert\otimes T_t(D(s)),
   \qquad
   \Pi_0=\lvert\bar0\rangle\langle\bar0\rvert\otimes I.
 \end{equation}
+AGJK conjecture that this simple algorithm always works.
+\begin{conjecture}[AGJK, Conjecture~3]\label{conj:agjk}
+  Let $P$ be a reversible ergodic Markov chain and $M$ a marked set with
+  $p_M<0.5$. Then there exist $s\in[0,1)$ and $t=O(\sqrt{\HT})$ such that
+  Algorithm~1 returns a marked vertex with probability $\Omega(1)$.
+\end{conjecture}
 In our numerical protocol we scan $s$ over a fixed grid and choose the value
 that maximizes $\max_t q_t(s)$ over $t\le3\sqrt{\HT}+5$. We then run the exact
 operator $W(s)$ and record the actual success curve $p_M(t)$. This tests the
-numerical content of Conjecture~3 of AGJK without assuming it.
+numerical content of \cref{conj:agjk} without assuming it.
 
-For completeness, the proved AGJK algorithm combines the interpolated walk with
-quantum fast-forwarding and runs in time
+\subsection{The proved algorithm and what the experiments probe}
+\label{sec:theory-ff}
+
+The proved algorithm does not run $W(s)$ directly. It uses quantum
+fast-forwarding \citep{apers2018}, which implements the block-encoding of
+$D^t(s)$ with $O(\sqrt{t}\log(1/\varepsilon))$ walk steps, at the price of a
+possibly very small success probability \citep{agjk2019}. AGJK show that the
+price is small here because the marked amplitude is bounded below by a purely
+classical quantity (their Lemma~8):
+\begin{equation}
+  \left\lVert\Pi_M D^t(s)\lvert\sqrt{\pi_U}\rangle\right\rVert
+  \ge\Pr\bigl[Y_0(s)\in U,\;Y_t(s)\in M,\;Y_{t'}(s)\in U\bigr],
+  \quad t'>t,
+\end{equation}
+where $Y(s)$ is the interpolated chain started from $\pi$: the walker starts
+unmarked, sits at a marked vertex at time $t$, and is unmarked again at time
+$t'$. Averaging over the interpolation parameter and the time then gives the
+success bound. If $p_M\le1/9$ and $T\ge3\HT$, choosing $s\in
+S=\{1-1/r:r\in R\}$ with $R=\{1,2,\dots,2^{\lceil\log(12T)\rceil}\}$ and
+$t\in[24T]$ uniformly at random gives
+$\E\lVert\Pi_MD^t(s)\lvert\sqrt{\pi_U}\rangle\rVert^2=\Omega(1/\log T)$ (their
+Corollary~12); the combinatorial ingredient is their Lemma~9, a statement about
+sequences of marked and unmarked boxes under rescaling. Here $s$ and $t$ are
+drawn at random, not tuned. Only the classical chain at the time scale $\HT$ enters: $\HTp$
+never appears, and fast-forwarding converts $O(\HT)$ classical steps into
+$O(\sqrt{\HT})$ quantum steps. The resulting guarantee is
 \begin{equation}
   O\!\left(\mathsf{S}\sqrt{\log\HT}
-  +\sqrt{\HT}(\mathsf{U}+\mathsf{C})\sqrt{\log\HT\log\log\HT}\right),
+  +\sqrt{\HT}(\mathsf{U}+\mathsf{C})\sqrt{\log\HT\log\log\HT}\right)
   \label{eq:agjk-theorem}
 \end{equation}
-where $\mathsf{S}$, $\mathsf{U}$, and $\mathsf{C}$ are the costs of setup, update, and checking. We cite
-\eqref{eq:agjk-theorem} as the theoretical guarantee; our experiments use the
-simpler Algorithm~1.
+for any reversible chain and any marked set (their Theorem~5), where $\HT$ is a
+known upper bound on the hitting time and $\mathsf{S}$, $\mathsf{U}$, and
+$\mathsf{C}$ are the costs of setup, update, and checking; exponential search
+removes the need for the bound at a small extra cost (their Corollary~6). We
+cite \eqref{eq:agjk-theorem} as the theoretical guarantee.
+
+The simple algorithm has no such argument. It applies $W(s)$ itself for
+$t=O(\sqrt{\HT})$ steps, so its success is governed by $T_t(D(s))$
+(\eqref{eq:chebyshev}) and hence by the spectrum of $D(s)$, which is exactly where
+$\HTp$ lives. AGJK report that \cref{conj:agjk} holds in every example with
+$\HTp\gg\HT$ they could find, illustrated with numerical experiments, but they
+do not prove it. Our experiments are therefore a
+numerical probe of the simple algorithm, not a test of the proved one. In
+particular, a large $\HTp/\HT$ together with $p_{\max}=\Omega(1)$ at
+$t=O(\sqrt{\HT})$ is evidence consistent with the conjecture. It cannot
+establish it, and a statement about scaling requires a family of sizes, not one.
 
 \subsection{Partial measurement}
 \label{sec:theory-measurement}
@@ -175,7 +259,9 @@ $L_{\mathrm{rw}}=I-\mathrm{Deg}^{-1}A$. The CTQW and CRW are
   \label{eq:ctqw-crw-theory}
 \end{equation}
 where $c$ is the cue vertex. The eigenvalues of $L_{\mathrm{sym}}$ and
-$L_{\mathrm{rw}}$ coincide, so comparing at $\tau=\Delta t$ aligns the two
-relaxation scales. The target activation is
+$L_{\mathrm{rw}}$ coincide. Let $\Delta$ be the Laplacian spectral gap, the
+smallest positive eigenvalue of $L_{\mathrm{sym}}$. The CRW relaxes on the time
+scale $1/\Delta$, whereas the CTQW does not relax; for it $\Delta$ only sets the
+time unit. We compare both walks at $\tau=\Delta t$. The target activation is
 $p_T(t)=\lvert\langle T\vert\psi(t)\rangle\rvert^2$ for CTQW and
 $p_T(t)=\rho_T(t)$ for CRW.

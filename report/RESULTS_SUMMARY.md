@@ -14,7 +14,7 @@ phase. See the E4 and E5 sections below.
 | Family | Classical exponent $\HT\sim N^\alpha$ | Quantum exponent $T_q\sim N^\beta$ | $T_q\sim \HT^\gamma$ | Max speedup |
 |---|---:|---:|---:|---:|
 | Complete $K_N$ | 1.06 | 0.53 | 0.50 [0.41, 0.59] | 4.7 |
-| Cycle $C_N$ | 1.95 | 1.02 | 0.52 [0.51, 0.54] | 11.7 |
+| Cycle $C_N$ | 1.95 | 1.02 | 0.52 [0.50, 0.54] (lower bound 0.505, excludes 1/2) | 11.7 |
 | 2D grid $L\times L$ | 1.26 | 0.61 | 0.48 [0.39, 0.57] | 7.9 |
 | Hypercube $Q_d$ | 1.07 | 0.47 | 0.44 [0.32, 0.55] | 5.4 |
 
@@ -54,16 +54,16 @@ Adversarial torus (AGJK marked-set pattern):
 
 | $L$ | $N$ | $m$ | $p_M$ | $\HT$ | $\HT^+$ | $\HT^+/\HT$ |
 |---:|---:|---:|---:|---:|---:|---:|
-| 18 | 324 | 76 | 0.235 | 10.3 | 57.1 | 5.5 |
+| 18 | 324 | 76 | 0.235 | 10.3 | 57.1 | 5.53 |
 | 24 | 576 | 108 | 0.188 | 20.5 | 150.9 | 7.35 |
-| 30 | 900 | 148 | 0.164 | 34.9 | 295.9 | 8.5 |
-| 36 | 1296 | 252 | 0.194 | 50.5 | 443.1 | 8.8 |
+| 30 | 900 | 148 | 0.164 | 34.9 | 295.9 | 8.48 |
+| 36 | 1296 | 252 | 0.194 | 50.5 | 443.1 | 8.78 |
 
 For $L=18$, the interpolated walk still reaches $p_{\max}=0.978$ at $t=6$.
 
 ## E3: Toy semantic graph
 
-Spectral gap $\lambda_1=0.03335$, relaxation time $1/\lambda_1=30.0$.
+Laplacian spectral gap $\Delta=0.03335$, CRW relaxation time $1/\Delta=30.0$ (the CTQW does not relax; $\Delta$ only sets the time unit).
 
 Window $\tau\le50$; peak = global maximum over the window; AUC over $\tau\le8$.
 CTQW curves oscillate strongly, so the peak is window dependent and AUC is the
@@ -90,7 +90,7 @@ Spread (variation under $\eta$ and $\pm20\%$ edge-weight perturbation):
 | Readout | Spread median | Spread max |
 |---|---:|---:|
 | Random stopping | 0.08 | 0.26 |
-| Detection, $p=0.2$ | 0.036 | 0.045 |
+| Detection, $p=0.2$ | 0.035 | 0.045 |
 | Classical absorption | 0.044 | 0.065 |
 | Old first-crossing readout (retracted) | 0.44 | 0.78 |
 

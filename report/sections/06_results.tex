@@ -1,6 +1,11 @@
 \section{Results}
 \label{sec:results}
 
+We first report the algorithmic experiments: the scaling of the search time
+(E1, E6) and the structure of the marked set and $\HTp$ (E2); then partial
+measurement acting on the search (E5); then the two cognitive applications
+(E4, E3).
+
 \subsection{Classical versus quantum scaling (E1)}
 \label{sec:results-e1}
 
@@ -17,7 +22,8 @@ low-probability fluctuations.
   \includegraphics[width=\linewidth]{figures/fig_e1_scaling.pdf}
   \caption{Classical hitting time and quantum search time versus graph size for
   complete graphs, cycles, 2D grids, and hypercubes. Both axes are logarithmic;
-  lines are power-law fits. The quantum time tracks a square-root law in the
+  lines connect the data points, and the fitted exponents appear as text
+  labels. The quantum time tracks a square-root law in the
   classical hitting time rather than in the raw vertex count.}
   \label{fig:e1}
 \end{figure}
@@ -42,9 +48,11 @@ low-probability fluctuations.
   \label{tab:scaling}
 \end{table}
 
-All four exponents of $T_q$ against $\HT$ have 95\% confidence intervals that
-contain $1/2$: complete $0.50$ $[0.41,0.59]$, cycle $0.52$ $[0.51,0.54]$, grid
-$0.48$ $[0.39,0.57]$, and hypercube $0.44$ $[0.32,0.55]$. The intervals come from
+The 95\% confidence intervals of the exponents of $T_q$ against $\HT$ are:
+complete $0.50$ $[0.41,0.59]$, cycle $0.52$ $[0.50,0.54]$, grid $0.48$
+$[0.39,0.57]$, and hypercube $0.44$ $[0.32,0.55]$. Three contain $1/2$; the
+cycle interval ($[0.505,0.538]$) lies just above it, so the cycle scales
+slightly faster than $\sqrt{\HT}$ over $N=8$--$64$. The intervals come from
 a $t$-distribution with $N-2$ degrees of freedom and are wide because each
 family has only four sizes.
 
@@ -59,6 +67,45 @@ fully separate $N$ from $\log N$; the fit against $\HT$ gives
 $\gamma=0.48$, consistent with the predicted square-root law. The hypercube
 has the lowest exponent ($\gamma=0.44$); with only four sizes and integer
 $T_q\in\{6,8,11,16\}$ this fit is the least precise of the four.
+
+\FloatBarrier
+\subsection{Small-world and scale-free graphs (E6)}
+\label{sec:results-e6}
+
+E1 uses highly symmetric graphs (the grid has open boundaries, so it is not
+regular). E6 asks whether the $\sqrt{\HT}$ law survives on
+graphs that resemble semantic networks (\cref{fig:e6}): Watts--Strogatz small-world graphs with
+$N\in\{32,64\}$, $k=4$, and rewiring probability $\beta\in\{0,0.05,0.2,1\}$, and
+Barab\'asi--Albert scale-free graphs with $m=2$. Each configuration uses five
+random seeds. The marked vertex is either the highest-degree (``hub'') or the
+lowest-degree (``peripheral'') vertex, giving $100$ graph--target instances in
+total. At $\beta=0$ the ring lattice is deterministic and vertex-transitive, so
+its five seeds and its two target types coincide; these $20$ instances are
+only two distinct cases ($N=32$ and $N=64$). Over all instances the quantum search time follows
+$T_q\sim\HT^{0.52}$ (95\% CI $[0.49,0.54]$, $R^2=0.94$). The exponent is
+slightly above $1/2$ on the small-world family ($0.54$, $80$ instances) and
+slightly below on the scale-free family ($0.45$, $20$ instances).
+
+Rewiring shortens classical hitting times for hub targets from $91$ to $25$
+($N=32$) and from $334$ to $52$ ($N=64$). Their quantum speedup falls from
+$4.3$ to $2.7$ and from $8.0$ to $4.0$. Peripheral targets are harder
+classically, and their speedup stays between about $4$ and $9$, with a
+dependence on $\beta$ that is monotone at $N=32$ and non-monotone at $N=64$. On scale-free graphs the contrast is
+largest: hub targets have $\HT\approx11$--$20$ and speedup $1.8$--$2.4$, while
+peripheral targets have $\HT\approx143$--$298$ and speedup $6.8$--$11.5$. Across
+all instances $\log T_q$ tracks $\log\HT$ closely (correlation of
+$\log\HT$ and $\log(\HT/T_q)$ is $0.96$). The quantum advantage is therefore
+largest where the classical search is hardest, which is the same pattern as E1.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_e6_smallworld.pdf}
+  \caption{Small-world graphs. Left: classical hitting time versus rewiring
+  probability. Right: speedup $\HT/T_q$. Points are medians and bars give the
+  range over five seeds. At $\beta=0$ the ring is regular, so hub and
+  peripheral targets coincide.}
+  \label{fig:e6}
+\end{figure}
 
 \FloatBarrier
 \subsection{Single, independent, and clustered targets (E2)}
@@ -119,15 +166,30 @@ percent. The exception is the independent barbell configuration: 17 of its 18
 sets have $\HT^+/\HT$ between $1.35$ and $1.53$, and one set, $\{0,21,25,29\}$,
 reaches $2.94$ (with $\HT=415$, still six times below the single-target value).
 So a moderate $\HT^+$ penalty can arise from a specific independent arrangement
-without the adversarial construction. The right panel shows the AGJK adversarial
-torus, where the ratio grows from $5.5$ at $L=18$ to $8.8$ at $L=36$ ($\HT$ and
-$\HT^+$ are computed exactly for all $L$; the walk itself is simulated only at
-$L=18$, $N=324$). This is the
-only family in our data where the penalty grows with size. The growth is
-consistent with AGJK's $\Omega(N^2)$ statement, but a range of $L\le36$ cannot
-establish the asymptotic rate. For $L=18$ the interpolated walk still reaches
-$p_{\max}=0.978$ at $t=6$, so the numerical protocol is not slowed down by the
-large $\HT^+$ value.
+without the adversarial construction. The right panel shows the AGJK adversarial torus, where the ratio grows
+over $L=18,24,30,36$ as $5.53$, $7.35$, $8.48$, $8.78$, with shrinking
+increments ($\HT$ and $\HTp$ are computed exactly for all $L$). This is the
+only family in our data where the penalty grows with size. The growth is consistent with AGJK's $\Omega(N^2)$ statement, but a range
+of $L\le36$ cannot establish the asymptotic rate.
+
+\paragraph{Torus and the conjecture.}
+The torus is also where \cref{conj:agjk} is most at risk, because $\HTp\gg\HT$
+is exactly the regime in which the earlier $O(\sqrt{\HTp})$ guarantee is loose.
+At $L=18$ ($N=324$ vertices, $76$ marked, $p_M=0.235<0.5$) we have $\HT=10.3$
+and $\HTp=57.1$, a ratio of $5.5$, and the interpolated walk with $s=0.93$
+reaches $p_{\max}=0.978$ at $t=6\approx1.9\sqrt{\HT}$ (AGJK's Example~4.1
+reports about $1.65\sqrt{\HT}$ at a much larger size). Here $\sqrt{\HT}=3.2$ and
+$\sqrt{\HTp}=7.6$ differ only by a factor $2.4$, so this single point is
+consistent with the conjecture but cannot separate $O(\sqrt{\HT})$ from
+$O(\sqrt{\HTp})$ scaling. Moreover $p_M=0.235$, so a measurement at $t=0$
+already succeeds with probability $0.235$; the walk raises this to $0.978$.
+The parameters $(d_1,k_1,d)=(1,7,3)$, $(1,9,4)$, $(1,11,5)$, $(1,15,6)$ for
+$L=18,24,30,36$ satisfy (C4) of AGJK's Lemma~2, but (C1)--(C3) are asymptotic
+and our $p_M$ stays at $0.16$--$0.24$ instead of tending to zero; AGJK's own
+large example has a far larger gap. These sizes show the onset of the effect,
+not the asymptotic regime. The walk is simulated only at $L=18$, so this
+cannot establish a scaling, and it does not test the proved fast-forwarding
+algorithm.
 
 \begin{figure}[t]
   \centering
@@ -135,108 +197,17 @@ large $\HT^+$ value.
   \caption{Left: classical hitting time versus extended hitting time for the
   grid and barbell marked sets; the dashed line is $\HT=\HT^+$. Right: the AGJK
   adversarial torus construction, where $\HT^+$ grows much faster than $\HT$.
-  Labels give the ratio $\HT^+/\HT$.}
+  Labels give the ratio $\HT^+/\HT$. Points are means over the distinct sets
+  of each configuration; the barbell $n=16$ independent mean is pulled up by the
+  one set with $\HT=415$ (the median is $16.8$).}
   \label{fig:e2-ht}
 \end{figure}
 
 \FloatBarrier
-\subsection{Semantic activation (E3)}
-\label{sec:results-e3}
-
-\Cref{fig:e3} shows the toy semantic graph and the target activation from the
-cue \texttt{animal} to two targets: \texttt{dog} (distance $1$) and
-\texttt{violin} (distance $4$). The spectral gap is $\Delta=0.0333$, giving a
-relaxation time of $30.0$ time units. Peaks are taken over $\tau\le50$. For the near
-target the CRW peaks early, at $0.158$ with $\tau=0.13$, and then decays to its
-stationary value $0.061$. The CTQW peak is larger and later, $0.337$ at
-$\tau=47.5$; the window does not change this peak for $\tau\ge50$. For the far
-target the CTQW peaks at $0.268$ with $\tau=19.3$. The CRW has no interior peak:
-it rises monotonically to its stationary value $\pi_{\text{violin}}=0.045$, which
-is reached by $\tau\approx 8$.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/fig_e3_semantic.pdf}
-  \caption{Toy semantic graph and target activation from the cue
-  \texttt{animal}. Time is normalized by the spectral gap. The CTQW produces
-  higher and later (window-dependent) peaks than the CRW for both targets; its
-  early AUC is larger only for the cross-community target \texttt{violin}.}
-  \label{fig:e3}
-\end{figure}
-
-The CTQW curves oscillate strongly (\cref{fig:e3}), so a CTQW peak is the largest
-of many recurrences and depends on the window; the dog peak at $\tau=47.5$ is a
-single spike. The AUC over $\tau\le8$ is the more stable comparison.
-
-The activation curves show a clear semantic-distance effect. AUCs are computed
-over $\tau\le8$ so that they do not depend on the longer peak window. For the
-near target the CRW has a higher AUC ($0.579$ versus $0.481$) because it
-activates the neighbor immediately and then relaxes. For the far target the
-CTQW has a higher AUC ($0.360$ versus $0.323$) and a much higher peak, while
-the CRW never peaks above its stationary value.
-
-\FloatBarrier
-\subsection{Multi-alternative choice under coupling (E4)}
-\label{sec:results-e4}
-
-The decision experiment has the same pitfall as E5. The first-crossing readout
-takes the choice distribution at the first time the total option probability
-crosses $0.5$. Because the coherent walk oscillates, that time jumps between
-very different phases when the graph changes slightly. Across the laziness
-sweep $\eta\in\{0,0.05,0.1,0.2\}$ and ten draws of $\pm20\%$ edge-weight jitter,
-the probability of the uncoupled option under this readout moves by a median
-of $0.44$ and up to $0.78$ (\cref{fig:e4}, bottom right), so it cannot support
-any claim about the effect of coupling. We therefore use two
-phase-free quantum readouts: \emph{random stopping}, the choice
-distribution averaged over a uniform stopping time $t\in\{1,\dots,400\}$, and
-\emph{detection}, in which a position measurement at rate $p=0.2$ per step
-ends the decision as soon as it lands on an option terminal.
-
-Under the detection readout the result is stable: the spread is at most
-$0.045$, smaller than that of the classical absorbing walk ($0.065$). The
-random-stopping readout is in between (median $0.08$, maximum $0.26$).
-Both phase-free quantum readouts show the same effect (\cref{fig:e4}): coupling
-two options moves probability to the option that is not coupled, and the
-shift grows with $c$. Under detection it is monotone in all three graphs;
-under random stopping it is monotone up to dips below $0.004$ on the
-asymmetric graph. In the symmetric three-option graph the
-uncoupled option goes from $1/3$ to $0.499$ at $c=2$ under detection ($0.580$
-under random stopping), while the coupled pair falls to $0.250$ each. In the
-four-option graph the two uncoupled options together go from $0.500$ to
-$0.653$. In the asymmetric ($3$--$4$--$5$) graph the uncoupled short branch
-goes from $0.342$ to $0.470$, monotonically.
-
-The classical walk behaves differently. On the symmetric graphs its choice
-distribution is exactly uniform for every $c$: coupling only moves probability
-between the two coupled branches, which stay symmetric with each other. On the
-asymmetric graph coupling mostly redistributes mass inside the coupled pair
-(option B rises from $0.32$ to $0.51$, option C falls from $0.26$ to $0.09$) while the uncoupled
-option changes little ($0.426$ to $0.409$). The quantum effect is therefore a
-qualitative difference, not a matter of degree. Its cost is time: the mean
-decision time under detection is $30$--$43$ steps, against $17$--$27$ for the
-classical walk, because only one step in five is measured.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/fig_e4_robustness.pdf}
-  \caption{Choice under option coupling. Panels 1--3: probability of the
-  uncoupled option(s) versus coupling $c$ for four readouts; lines are the
-  nominal graph ($\eta=0.1$), bands span the laziness sweep and edge-weight
-  jitter. The dashed grey line is the uniform baseline. Bottom right: spread of
-  that probability across variants for each readout.}
-  \label{fig:e4}
-\end{figure}
-
-This is a model-level analogue of the similarity effect in multi-alternative
-choice: when two alternatives become more similar, the dissimilar alternative
-gains share. In the walk model it arises from interference between the coupled
-branches; the classical walk on the same graph does not produce it.
-
-\FloatBarrier
-\subsection{Coherence versus intermediate measurement (E5)}
+\subsection{Partial measurement acting on the search (E5)}
 \label{sec:results-e5}
 
-A pure quantum walk does not approach its target monotonically; its success
+When does measurement help finding? A pure quantum walk does not approach its target monotonically; its success
 probability oscillates. Any comparison at a single deadline therefore depends
 on where that deadline falls in the oscillation. The top-left panel of
 \cref{fig:e5} makes this explicit for the single-target grid: at $p=0$ the
@@ -301,7 +272,7 @@ $0.01$ of the best ($p=0.5$) afterwards.
     \cmidrule(lr){2-3}\cmidrule(l){4-6}
     Case & peak & at $t$ & $p=0$ & $p=1$ & best $p$ (value) \\
     \midrule
-    Grid, single & 0.449 & 13 & 0.020 & 0.136 & 0.3 (0.159) \\
+    Grid, single & 0.449 & 13 & 0.021 & 0.136 & 0.3 (0.159) \\
     Grid, clustered & 0.583 & 12 & 0.055 & 0.326 & 0.2 (0.455) \\
     Toy, single & 0.198 & 107 & 0.039 & 0.261 & 1.0 (0.261) \\
     Toy, clustered & 0.394 & 58 & 0.158 & 0.342 & 0.3 (0.451) \\
@@ -320,54 +291,102 @@ once the target is seen. The last option wins when the target is extended
 (a cluster of related concepts) and the deadline is moderate.
 
 \FloatBarrier
-\subsection{Small-world and scale-free graphs (E6)}
-\label{sec:results-e6}
+\subsection{Application: multi-alternative choice under coupling (E4)}
+\label{sec:results-e4}
 
-E1 uses regular graphs. E6 asks whether the $\sqrt{\HT}$ law survives on
-graphs that resemble semantic networks (\cref{fig:e6}): Watts--Strogatz small-world graphs with
-$N\in\{32,64\}$, $k=4$, and rewiring probability $\beta\in\{0,0.05,0.2,1\}$, and
-Barab\'asi--Albert scale-free graphs with $m=2$. Each configuration uses five
-random seeds. The marked vertex is either the highest-degree (``hub'') or the
-lowest-degree (``peripheral'') vertex, giving $100$ graph--target instances in
-total. At $\beta=0$ the ring lattice is deterministic and vertex-transitive, so
-its five seeds and its two target types coincide; these $20$ instances are
-only two distinct cases ($N=32$ and $N=64$). Over all instances the quantum search time follows
-$T_q\sim\HT^{0.52}$ (95\% CI $[0.49,0.54]$, $R^2=0.94$). The exponent is
-slightly above $1/2$ on the small-world family ($0.54$, $80$ instances) and
-slightly below on the scale-free family ($0.45$, $20$ instances).
+The decision experiment has the same pitfall as E5 (\cref{sec:results-e5}). The first-crossing readout
+takes the choice distribution at the first time the total option probability
+crosses $0.5$. Because the coherent walk oscillates, that time jumps between
+very different phases when the graph changes slightly. Across the laziness
+sweep $\eta\in\{0,0.05,0.1,0.2\}$ and ten draws of $\pm20\%$ edge-weight jitter,
+the probability of the uncoupled option under this readout moves by a median
+of $0.44$ and up to $0.78$ (\cref{fig:e4}, bottom right), so it cannot support
+any claim about the effect of coupling. We therefore use two
+phase-free quantum readouts: \emph{random stopping}, the choice
+distribution averaged over a uniform stopping time $t\in\{1,\dots,400\}$, and
+\emph{detection}, in which a position measurement at rate $p=0.2$ per step
+ends the decision as soon as it lands on an option terminal.
 
-Rewiring shortens classical hitting times for hub targets from $91$ to $25$
-($N=32$) and from $334$ to $52$ ($N=64$). Their quantum speedup falls from
-$4.3$ to $2.7$ and from $8.0$ to $4.0$. Peripheral targets are harder
-classically, and their speedup stays between about $4$ and $9$, with a
-dependence on $\beta$ that is monotone at $N=32$ and non-monotone at $N=64$. On scale-free graphs the contrast is
-largest: hub targets have $\HT\approx11$--$20$ and speedup $1.8$--$2.4$, while
-peripheral targets have $\HT\approx143$--$298$ and speedup $6.8$--$11.5$. Across
-all instances $\log T_q$ tracks $\log\HT$ closely (correlation of
-$\log\HT$ and $\log(\HT/T_q)$ is $0.96$). The quantum advantage is therefore
-largest where the classical search is hardest, which is the same pattern as E1.
+Under the detection readout the result is stable: the spread is at most
+$0.045$, smaller than that of the classical absorbing walk ($0.065$). The
+random-stopping readout is in between (median $0.08$, maximum $0.26$).
+Both phase-free quantum readouts show the same effect (\cref{fig:e4}): coupling
+two options moves probability to the option that is not coupled, and the
+shift grows with $c$. Under detection it is monotone in all three graphs;
+under random stopping it is monotone up to dips below $0.004$ on the
+asymmetric graph. In the symmetric three-option graph the
+uncoupled option goes from $1/3$ to $0.499$ at $c=2$ under detection ($0.580$
+under random stopping), while the coupled pair falls to $0.250$ each. In the
+four-option graph the two uncoupled options together go from $0.500$ to
+$0.653$. In the asymmetric ($3$--$4$--$5$) graph the uncoupled short branch
+goes from $0.342$ to $0.470$, monotonically.
+
+The classical walk behaves differently. On the symmetric graphs its choice
+distribution is exactly uniform for every $c$: coupling only moves probability
+between the two coupled branches, which stay symmetric with each other. On the
+asymmetric graph coupling mostly redistributes mass inside the coupled pair
+(option B rises from $0.32$ to $0.51$, option C falls from $0.26$ to $0.09$) while the uncoupled
+option changes little ($0.426$ to $0.409$). On the symmetric graphs the quantum effect is therefore qualitative; on the
+asymmetric graph the two walks differ in direction as well. Its cost is time: the mean
+decision time under detection is $30$--$43$ steps, against $17$--$27$ for the
+classical walk, because only one step in five is measured.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig_e6_smallworld.pdf}
-  \caption{Small-world graphs. Left: classical hitting time versus rewiring
-  probability. Right: speedup $\HT/T_q$. Points are medians and bars give the
-  range over five seeds. At $\beta=0$ the ring is regular, so hub and
-  peripheral targets coincide.}
-  \label{fig:e6}
+  \includegraphics[width=\linewidth]{figures/fig_e4_robustness.pdf}
+  \caption{Choice under option coupling. Panels 1--3: probability of the
+  uncoupled option(s) versus coupling $c$ for four readouts; lines are the
+  nominal graph ($\eta=0.1$), bands span the laziness sweep and edge-weight
+  jitter. The dashed grey line is the uniform baseline. Bottom right: spread of
+  that probability across variants for each readout.}
+  \label{fig:e4}
+\end{figure}
+
+This is a model-level analogue of the similarity effect in multi-alternative
+choice: when two alternatives become more similar, the dissimilar alternative
+gains share. In the walk model it arises from interference between the coupled
+branches; the classical walk on the same graph does not produce it.
+
+\FloatBarrier
+\subsection{Application: semantic activation (E3)}
+\label{sec:results-e3}
+
+\Cref{fig:e3} shows the toy semantic graph and the target activation from the
+cue \texttt{animal} to two targets, \texttt{dog} (distance $1$) and
+\texttt{violin} (distance $4$, in another community). AUCs are computed over
+$\tau\le8$, where $\tau=\Delta t$ is time in units of the Laplacian spectral gap $\Delta$, because
+CTQW peaks are maxima of strongly oscillating curves and depend on the
+observation window. For the near target the CRW has the higher AUC ($0.579$
+versus $0.481$) because it activates the neighbor immediately and then relaxes.
+For the far target the CTQW has the higher AUC ($0.360$ versus $0.323$) and an
+interior peak, while the CRW only rises to its stationary value. Peak values,
+times, and the gap $\Delta$ are given in \cref{app:e3}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_e3_semantic.pdf}
+  \caption{Toy semantic graph and target activation from the cue
+  \texttt{animal}. Time is normalized by the Laplacian spectral gap $\Delta$. The CTQW produces
+  higher and later (window-dependent) peaks than the CRW for both targets; its
+  early AUC is larger only for the cross-community target \texttt{violin}.}
+  \label{fig:e3}
 \end{figure}
 
 \FloatBarrier
 \subsection{Summary of empirical findings}
 \label{sec:results-summary}
 
-The experiments support three conclusions. First, the quantum search time
-tracks $\sqrt{\HT}$ across the synthetic families, and independent targets are
-easier than clustered ones. Second, a large $\HT^+/\HT$ gap is a structural
-effect of the marked-set arrangement, not a generic consequence of having
-multiple targets. Third, the cognitive layer is sensitive to graph structure:
-semantic distance changes activation timing, option coupling shifts quantum
-choice toward the uncoupled option while leaving the classical choice
-unchanged, and when a measurement can end the search, an intermediate
-measurement rate finds clustered targets faster than either the pure quantum
-or the classical walk, even though the pure walk keeps the highest timed peak.
+The experiments support four conclusions. First, the quantum search time
+fits $T_q\sim\HT^{0.44\text{--}0.52}$ across the synthetic families and on
+small-world and scale-free graphs, consistent with $\sqrt{\HT}$. Second, independent targets are easier than clustered ones,
+and a large $\HTp/\HT$ gap is a structural effect of the marked-set
+arrangement, not a generic consequence of having multiple targets; on the
+adversarial torus the interpolated walk at $L=18$ reaches $p_{\max}=0.978$ at
+$t=6\approx1.9\sqrt{\HT}$, one data point consistent with the conjecture that
+cannot separate $\sqrt{\HT}$ from $\sqrt{\HTp}$ scaling. Third, when a measurement can end
+the search, an intermediate measurement rate finds clustered targets faster
+than either the pure quantum or the classical walk, even though the pure walk
+keeps the highest timed peak. Fourth, as an application, the cognitive layer is
+sensitive to graph structure: option coupling shifts quantum choice toward the
+uncoupled option while leaving the classical choice unchanged, and semantic
+distance changes activation timing.

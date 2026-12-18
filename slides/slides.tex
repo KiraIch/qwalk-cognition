@@ -37,84 +37,65 @@
 % ---------------------------------------------------------------- Main
 \begin{frame}
   \titlepage
-  \note{Hello, I am ChiaAn Lin. This talk presents a model-level study that uses the AGJK marked-vertex quantum walk search as the search core of a process model of cognitive search. The claims concern algorithmic structure and testable predictions, not whether the brain is quantum. I will keep to about one minute per slide.}
+  \note{Hello, I am ChiaAn Lin. This talk is a numerical study of the AGJK marked-vertex quantum walk search algorithm: how its search time scales, what the extended hitting time does, and how partial measurement acts on the search. The last part applies the same walk as a process model of cognitive search. The cognitive claims are model-level, not a claim that the brain is quantum. I will keep to about one minute per slide.}
 \end{frame}
 
 \begin{frame}{Takeaway}
   \begin{itemize}
     \item \textbf{Scaling:} $T_q\sim\HT^{0.44\text{--}0.52}$ on four graph families; pooled exponent $0.52$ on small-world and scale-free graphs.
-    \item \textbf{Structure:} every sampled independent marked set beat every sampled clustered set; $\HTp/\HT$ grows with size only on the AGJK adversarial torus.
-    \item \textbf{Cognition:} model-level predictions for semantic distance, option coupling ($1/3 \to 0.499$), and partial measurement.
+    \item \textbf{Structure:} every sampled independent marked set beat every sampled clustered set; $\HTp/\HT$ grows with size only on the AGJK adversarial torus, yet at $L=18$ the walk still succeeds ($p_{\max}=0.978$ at $t=6$).
+    \item \textbf{Measurement:} when a measurement can end the search, $p\approx0.2$--$0.3$ finds clustered targets best at moderate deadlines.
+    \item \textbf{Application:} model-level cognitive predictions, e.g.\ option coupling ($1/3 \to 0.499$).
   \end{itemize}
-  \note{Three results to keep in mind. First, on the families we tested, quantum search time tracks the square root of the classical hitting time. Second, several targets matter through their arrangement, not only through their number. Third, the cognitive predictions are model-level and depend on how the walk is read out.}
+  \note{Four results to keep in mind. First, on the families we tested, quantum search time tracks the square root of the classical hitting time. Second, several targets matter through their arrangement, not only their number, and the extended hitting time is large only for a special construction; on that construction the simple algorithm still succeeds at the one size we simulate, which is consistent with AGJK's conjecture but not a proof. Third, partial measurement helps finding only in a timing-dependent way. Fourth, the cognitive predictions are an application layer and depend on how the walk is read out.}
 \end{frame}
 
-\section{Motivation}
-
-\begin{frame}{Why quantum walks for cognition?}
+\begin{frame}{Motivation and research questions}
   \begin{itemize}
-    \item Quantum cognition uses quantum probability as a mathematical model of judgment and decision.
-    \item This is a \textbf{process-level} model: we do not claim that the brain is a quantum computer.
-    \item A walk on a semantic or decision graph models unfolding evidence; a marked vertex models a target or an option.
-    \item Gap: the algorithmic structure of marked-vertex search, especially with several targets, is rarely used as a cognitive model.
+    \item \textbf{Marked-vertex search:} a walk finds a marked set $M$; the classical hitting time is $\HT$. Detecting $M$ takes $O(\sqrt{\HT})$, but \emph{finding} a vertex is harder with several marked vertices.
+    \item \textbf{Application:} a walk on a semantic or decision graph models unfolding evidence; a marked vertex is a target or an option (process level only).
   \end{itemize}
-  \note{Quantum cognition uses quantum probability as a language for judgment and decision. Here a quantum walk is a process-level ingredient: evidence spreads over a graph and a target is a marked vertex. The gap is that the algorithmic structure of marked-vertex search, especially with several targets, has rarely been used as a cognitive model.}
-\end{frame}
-
-\begin{frame}{Research questions}
   \begin{enumerate}
-    \item \textbf{RQ1 (mapping).} How do $\HT$, $\HTp$, the gap $\Delta$, and the success probability map to response time, choice probability, and deliberation speed?
-    \item \textbf{RQ2 (structure).} How do single, independent, and clustered marked sets change the quantum advantage? Can $\HTp$ capture multi-alternative difficulty?
-    \item \textbf{RQ3 (noise).} How does partial measurement erode the advantage? Is there an optimal ``introspection'' rate?
+    \item \textbf{RQ1 (structure).} Does $T_q$ follow $\sqrt{\HT}$? How do single, independent, clustered, and adversarial marked sets change it, and is the simple algorithm slowed by $\HTp$?
+    \item \textbf{RQ2 (measurement).} How does partial measurement affect detection and finding? Is there an optimal rate?
+    \item \textbf{RQ3 (application).} How do $\HT$, $\HTp$, $\Delta$, and success probability map to response time and choice?
   \end{enumerate}
-  \note{The project asks three questions. RQ1 asks how walk quantities map onto response time and choice. RQ2 asks how the arrangement of several marked vertices changes the quantum advantage. RQ3 asks how partial measurement affects the advantage and whether an intermediate rate is best.}
+  \note{The core problem is finding a marked vertex by quantum walk. Detection is easy, but finding is harder when several vertices are marked. The three questions go in that order: structure and scaling, measurement, then the cognitive application. The application is a process-level reading of the same walk.}
 \end{frame}
 
 % ---------------------------------------------------------- Background
-\section{Background}
+\section{AGJK Background}
 
 \begin{frame}{Classical hitting time and the Szegedy walk}
   \begin{itemize}
     \item Walk $X_t$ on $G$ with transition matrix $P$ and marked set $M\subset V$; hitting variable $\sigma_M=\min\{t\ge0:X_t\in M\}$.
     \item $\HT(P,M)=\mathbb{E}_{X_0\sim\pi(\cdot\mid X_0\notin M)}[\sigma_M]$; examples: $\Theta(N)$ complete, $\Theta(N^2)$ cycle, $\Theta(N\log N)$ grid.
     \item Szegedy walk: $W(P)=V^\dagger(P)\,\mathrm{Shift}\,V(P)\,\mathrm{Ref}$, with $V(P)\lvert\bar0\rangle\lvert x\rangle=\sum_y\sqrt{P_{xy}}\,\lvert y,x\rangle$.
-    \item Discriminant matrix $D_{xy}=\sqrt{P_{xy}P_{yx}}$: symmetric for reversible $P$, with the same spectrum as $P$.
+    \item Discriminant matrix $D_{xy}=\sqrt{P_{xy}P_{yx}}$: symmetric for reversible $P$, same spectrum as $P$.
     \item Detection takes $O(\sqrt{\HT})$ steps, but measuring the final state need not return a marked vertex: the \emph{detection--finding gap}.
   \end{itemize}
   \note{The classical hitting time is the expected time for a random walk to reach a marked set, averaged from the stationary distribution outside it. The Szegedy walk lifts the chain to a unitary whose discriminant matrix D has the same spectrum as P. Detection in square-root time is not the same as returning a marked vertex, and that gap is what AGJK address.}
 \end{frame}
 
-\begin{frame}{AGJK: interpolated walks and extended hitting time}
+\begin{frame}{AGJK: interpolated walks and two algorithms}
   \begin{itemize}
-    \item Absorbing walk $P'=\begin{pmatrix}P_{UU}&P_{UM}\\0&I\end{pmatrix}$ with $U=V\setminus M$; interpolated walk $P(s)=(1-s)P+sP'$.
-    \item Quantum walk $W(s)$ uses an ancilla that records whether the walker is on $M$.
-    \item Guarantee: $\Otil(\sqrt{\HT})$ finding for any reversible chain and marked set (AGJK; cited, not re-proved).
-    \item Our protocol: choose $s$ by grid search on the lower bound, then simulate $W(s)$ exactly.
-    \item Extended hitting time $\HTp=\lim_{s\to1}\HT(s)$: equal to $\HT$ for one target, can be much larger for several.
+    \item Absorbing walk $P'=\begin{pmatrix}P_{UU}&P_{UM}\\0&I\end{pmatrix}$, $U=V\setminus M$; interpolated walk $P(s)=(1-s)P+sP'$; quantum $W(s)$ with a ``marked'' ancilla.
+    \item \textbf{Proved} (fast-forwarding): $\Otil(\sqrt{\HT})$ finding for any reversible chain and marked set; $\HTp$ never enters.
+    \item \textbf{Conjectured} (AGJK Conjecture 3): running $W(s)$ directly for $O(\sqrt{\HT})$ steps already succeeds with probability $\Omega(1)$ for some $s$.
+    \item \textbf{Our protocol:} choose $s$ by grid search on the lower bound $q_t(s)$, then simulate $W(s)$ exactly. This is a numerical probe of the simple algorithm, not of the proved one.
   \end{itemize}
-  \note{AGJK's proved algorithm uses the interpolated walk together with quantum fast-forwarding, and it runs in square-root time up to logarithmic factors. Our experiments use the simpler protocol that runs W(s) directly, which tests the numerical content of AGJK's Conjecture 3 without assuming it. The extended hitting time is the quantity that becomes large when the marked set is structured.}
+  \note{AGJK give two algorithms. The proved one uses the interpolated walk with quantum fast-forwarding, which turns order HT classical steps into order square root of HT quantum steps. Its success probability is bounded below by a classical event for the interpolated chain, so the extended hitting time never appears. The simple algorithm just runs W of s, and AGJK only conjecture that it works, based on numerics. Our experiments probe that simple algorithm.}
 \end{frame}
 
-% -------------------------------------------------------- Cognitive model
-\section{Cognitive Model}
-
-\begin{frame}{From walk quantities to cognitive quantities}
-  \centering
-  \includegraphics[width=0.62\linewidth]{fig_architecture.pdf}\\[0.6ex]
-  {\footnotesize
-  \begin{tabular}{@{}ll@{}}
-    \toprule
-    Walk object & Cognitive reading \\
-    \midrule
-    Marked set $M$ & target memory or decision option \\
-    $p_M(t)$ & target activation \\
-    $T_q=\arg\max_t p_M(t)$ & response time at peak evidence \\
-    $P_i$ for option sets $M_i$ & choice probability \\
-    $\HT$, $\HTp$ & search difficulty, context difficulty \\
-    Measurement rate $p$ & introspection or noise level \\
-    \bottomrule
-  \end{tabular}}
-  \note{Each walk quantity has a cognitive reading. Marked vertices are target memories or options, p_M(t) is target activation, and T_q, the time of peak success, is our response-time proxy. The measurement rate p is the knob for introspection or noise, which is the subject of RQ3.}
+\begin{frame}{Detection vs finding, and why $\HTp$ matters}
+  \begin{itemize}
+    \item $\HTp=\lim_{s\to1}\HT(s)$ keeps the $|M|-1$ spectral modes of $D(s)$ near $1$ that $\HT$ drops: $\HTp=\HT$ for one target, can be $\gg\HT$ for several.
+    \item The earlier $O(\sqrt{\HTp})$ algorithm samples the marked set uniformly, harder than finding one vertex. Adversarial torus (AGJK): $\HT=O(d^2\log d)$ but $\HTp=\Omega(N^2)$.
+    \item \textbf{Our torus data:} exact $\HTp/\HT$ grows from $5.5$ ($L=18$) to $8.8$ ($L=36$).
+    \item \textbf{At $L=18$} ($\HT=10.3$, $\HTp=57.1$) the interpolated walk reaches $p_{\max}=0.978$ at $t=6$: consistent with the conjecture.
+  \end{itemize}
+  \takeaway{One data point: the walk is simulated only at $L=18$, so this cannot establish a scaling.}
+  \note{The extended hitting time is the limit of HT of s as s goes to one. It keeps spectral modes that the classical formula discards, which is why it equals HT for a single marked vertex. AGJK build a torus where almost all marked vertices sit in a small dense cluster, so producing the uniform superposition over the marked set takes order N steps, while the classical walk only needs to hit a sparse lattice. In our data the exact ratio grows from 5.5 to 8.8, and at L equal to 18 the simple algorithm still reaches 0.978 at t equal to 6. This agrees with the conjecture but is a single size, so it is not a scaling.}
 \end{frame}
 
 % ------------------------------------------------------------- Methods
@@ -128,12 +109,12 @@
     ID & Graph / system & Marked set & Noise & Main metric \\
     \midrule
     E1 & $K_N$, $C_N$, grid, $Q_d$ & single & none & scaling of $T_q$, $\HT$ \\
+    E6 & Watts--Strogatz, Barab\'asi--Albert & hub, peripheral & none & $T_q$ vs $\HT$, speedup \\
     E2 & grid, barbell & single / independent / clustered & none & $p_M(t)$, $\HTp$ \\
     E2b & adversarial torus & AGJK pattern & none & $\HTp/\HT$ \\
-    E3 & toy semantic graph & single target & none & activation, AUC \\
-    E4 & multi-branch graph & option terminals & none & choice prob., time \\
     E5 & grid, toy semantic & single, clustered & partial measurement & timed peak, found by $T$ \\
-    E6 & Watts--Strogatz, Barab\'asi--Albert & hub, peripheral & none & $T_q$ vs $\HT$, speedup \\
+    E4 & multi-branch graph & option terminals & none & choice prob., time \\
+    E3 & toy semantic graph & single target & none & activation, AUC \\
     \bottomrule
   \end{tabular}}
   \par\vspace{1ex}
@@ -141,18 +122,18 @@
     \item All AGJK and Szegedy walks use the lazy walk $P_\eta=(1-\eta)P+\eta I$ with $\eta=0.1$; the adversarial torus uses $\eta=0.2$.
     \item The classical baseline is a Markov random walk on the same graph.
   \end{itemize}
-  \note{The six experiments cover scaling, marked-set structure, semantic activation, decision coupling, partial measurement, and small-world and scale-free graphs. All AGJK and Szegedy walks use the lazy walk with eta equal to 0.1, and the adversarial torus uses eta equal to 0.2. Every experiment is compared against a classical walk on the same graph.}
+  \note{The experiments run in this order: scaling on regular graphs and on small-world and scale-free graphs, marked-set structure and the extended hitting time, partial measurement, and then the two cognitive applications, decision coupling and semantic activation. All AGJK and Szegedy walks use the lazy walk with eta equal to 0.1, and the adversarial torus uses eta equal to 0.2. Every experiment is compared against a classical walk on the same graph.}
 \end{frame}
 
 % -------------------------------------------------------------- Results
-\section{Results}
+\section{Results: the search algorithm}
 
 \begin{frame}{E1: classical versus quantum scaling}
   \centering
   \includegraphics[height=0.56\textheight]{fig_e1_scaling.pdf}
-  \slidecap{Fitted $T_q\sim\HT^{\gamma}$ (95\% CI): $K_N$ $0.50$ [0.41, 0.59]; cycle $0.52$ [0.51, 0.54]; grid $0.48$ [0.39, 0.57]; hypercube $0.44$ [0.32, 0.55].}
-  \takeaway{Across four families, $T_q$ follows $\HT^{0.44\text{--}0.52}$, and every 95\% interval contains $1/2$.}
-  \note{Across four graph families, the fitted exponent of quantum search time against the classical hitting time lies between 0.44 and 0.52. Every 95 percent interval contains one half, but each family has only four sizes, so the intervals are wide. The cycle gives the largest speedup, 11.7 at N equal to 64, because its hitting time grows almost quadratically. Peak success probability is between 0.84 and 1.00 across all 16 instances.}
+  \slidecap{Fitted $T_q\sim\HT^{\gamma}$ (95\% CI): $K_N$ $0.50$ [0.41, 0.59]; cycle $0.52$ [0.50, 0.54]; grid $0.48$ [0.39, 0.57]; hypercube $0.44$ [0.32, 0.55].}
+  \takeaway{Across four families, $T_q$ follows $\HT^{0.44\text{--}0.52}$, and three of four 95\% intervals contain $1/2$ (the cycle lies just above).}
+  \note{Across four graph families, the fitted exponent of quantum search time against the classical hitting time lies between 0.44 and 0.52. Three of the four 95 percent intervals contain one half; the cycle interval, 0.505 to 0.538, lies just above it. Each family has only four sizes, so the intervals are wide. The cycle gives the largest speedup, 11.7 at N equal to 64, because its hitting time grows almost quadratically. Peak success probability is between 0.84 and 1.00 across all 16 instances.}
 \end{frame}
 
 \begin{frame}{E6: small-world and scale-free graphs}
@@ -174,17 +155,38 @@
 \begin{frame}{E2: extended hitting time $\HTp$ versus $\HT$}
   \centering
   \includegraphics[width=0.80\linewidth]{fig_e2_ht.pdf}
-  \slidecap{Torus: $\HT$ and $\HTp$ exact for $L=18$--$36$; walk simulated only at $L=18$ ($p_{\max}=0.978$). Dashed line: $\HT=\HTp$.}
-  \takeaway{$\HTp/\HT$ grows with size only on the adversarial torus, $5.5\to8.8$ for $L=18\to36$; one barbell set reaches $2.94$.}
-  \note{The extended hitting time equals the classical one for a single target. On grids and for most independent sets the two are within a few percent. The adversarial torus is the only family where the ratio grows with size. The asymptotic rate cannot be established from L up to 36, and the walk itself is simulated only at L equal to 18.}
+  \slidecap{Torus: $\HT$ and $\HTp$ exact for $L=18$--$36$; walk simulated only at $L=18$ ($p_{\max}=0.978$, $t=6$). Dashed line: $\HT=\HTp$.}
+  \takeaway{$\HTp/\HT$ grows with size only on the adversarial torus, $5.5\to8.8$; one barbell set reaches $2.94$. At $L=18$ the walk still reaches $0.978$ by $t=6$: one size, no scaling.}
+  \note{The extended hitting time equals the classical one for a single target. On grids and for most independent sets the two are within a few percent. The adversarial torus is the only family where the ratio grows with size. The asymptotic rate cannot be established from L up to 36, and the walk itself is simulated only at L equal to 18, where it reaches 0.978 at t equal to 6 despite a ratio of 5.5. That is one data point consistent with the conjecture.}
 \end{frame}
 
-\begin{frame}{E3: semantic activation, CTQW versus CRW}
+\begin{frame}{E5: partial measurement acting on the search}
   \centering
-  \includegraphics[height=0.56\textheight]{fig_e3_semantic.pdf}
-  \slidecap{$\Delta=0.0333$ (relaxation time $30.0$), $\tau=\Delta t$. CTQW peaks depend on the window; AUC over $\tau\le 8$ is the stable comparison.}
-  \takeaway{Near targets favor the classical walk early (AUC $0.579$ vs $0.481$); cross-community targets favor the quantum walk (AUC $0.360$ vs $0.323$).}
-  \note{The cue is animal. The near target is dog, at distance one, and the far target is violin, in another community at distance four. For the near target the classical walk has the larger early area under the curve. For the cross-community target the quantum walk has the larger early area, and its peak is much higher, although the peak depends on the time window.}
+  \includegraphics[height=0.56\textheight]{fig_e5_robustness.pdf}
+  \slidecap{Readout model: measurement flattens the success curve but does not raise its deadline average. Pure walk: highest timed peak ($0.449$ at $t=13$, grid, single target).}
+  \takeaway{When a measurement can end the search: clustered target, grid, $T=40$, $p\approx0.2$--$0.3$ finds it with probability $0.45$ vs $0.33$ for the classical walk.}
+  \note{When does measurement help finding? A pure quantum walk has the highest timed peak, but a comparison at one deadline depends on where that deadline falls in the oscillation. If measurement only resets the walk it flattens the curve. When a measurement can end the search, an intermediate rate of 0.2 to 0.3 finds the clustered target by T equal to 40 with probability about 0.45 on the grid, versus 0.33 for the classical walk.}
+\end{frame}
+
+% ----------------------------------------------------- Cognitive application
+\section{Application: cognitive search}
+
+\begin{frame}{From walk quantities to cognitive quantities}
+  \centering
+  \includegraphics[width=0.58\linewidth]{fig_architecture.pdf}\\[0.6ex]
+  {\footnotesize
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Walk object & Cognitive reading \\
+    \midrule
+    Marked set $M$ & target memory or decision option \\
+    $p_M(t)$, $T_q=\arg\max_t p_M(t)$ & target activation, response time \\
+    $P_i$ for option sets $M_i$ & choice probability \\
+    $\HT$, $\HTp$ & search difficulty, context difficulty \\
+    Measurement rate $p$ & introspection or noise level \\
+    \bottomrule
+  \end{tabular}}
+  \note{The same walk is now read cognitively. Marked vertices are target memories or options, p_M(t) is target activation, and T_q, the time of peak success, is our response-time proxy. The mapping is process-level and nothing is fitted to human data. The measurement rate p is the knob for introspection or noise.}
 \end{frame}
 
 \begin{frame}{E4: multi-alternative choice under option coupling}
@@ -192,43 +194,38 @@
   \includegraphics[height=0.56\textheight]{fig_e4_robustness.pdf}
   \slidecap{Phase-free readouts only (detection, random stopping). The first-crossing readout is dominated by oscillation phase and is not used for claims.}
   \takeaway{Detection readout ($p=0.2$): the uncoupled share rises from $1/3$ to $0.499$; the classical choice stays at $1/3$.}
-  \note{Two options are coupled with weight c. Under a detection readout with p equal to 0.2, the uncoupled option of the symmetric three-option graph rises from one third to 0.499 at c equal to 2, while the classical choice stays uniform. The effect is robust to laziness and edge-weight jitter, with spread at most 0.045. The first-crossing readout is swamped by the oscillation phase, so it does not support any claim.}
+  \note{Two options are coupled with weight c. Under a detection readout with p equal to 0.2, the uncoupled option of the symmetric three-option graph rises from one third to 0.499 at c equal to 2, while the classical choice stays uniform. The effect is robust to laziness and edge-weight jitter, with spread at most 0.045. The first-crossing readout is swamped by the oscillation phase, so it does not support any claim; this is the same phase issue as in E5.}
 \end{frame}
 
-\begin{frame}{E5: partial measurement and deadlines}
+\begin{frame}{E3: semantic activation, CTQW versus CRW}
   \centering
-  \includegraphics[height=0.56\textheight]{fig_e5_robustness.pdf}
-  \slidecap{Readout model: measurement flattens the success curve but does not raise its deadline average. Pure walk: highest timed peak ($0.449$ at $t=13$, grid, single target).}
-  \takeaway{Clustered target, grid, $T=40$: $p\approx0.2$--$0.3$ finds it with probability $0.45$ vs $0.33$ for the classical walk.}
-  \note{A pure quantum walk has the highest timed peak, but a comparison at one deadline depends on where that deadline falls in the oscillation. When a measurement can end the search, an intermediate rate of 0.2 to 0.3 finds the clustered target by T equal to 40 with probability about 0.45 on the grid, versus 0.33 for the classical walk. Averaged over deadlines, measurement mainly flattens the curve.}
+  \includegraphics[height=0.56\textheight]{fig_e3_semantic.pdf}
+  \slidecap{$\Delta=0.0333$ (relaxation time $30.0$), $\tau=\Delta t$. CTQW peaks depend on the window; AUC over $\tau\le 8$ is the stable comparison.}
+  \takeaway{Near targets favor the classical walk early (AUC $0.579$ vs $0.481$); cross-community targets favor the quantum walk (AUC $0.360$ vs $0.323$).}
+  \note{The cue is animal. The near target is dog, at distance one, and the far target is violin, in another community at distance four. For the near target the classical walk has the larger early area under the curve. For the cross-community target the quantum walk has the larger early area, and its peak is much higher, although the peak depends on the time window. This is a continuous-time walk, separate from the AGJK search.}
 \end{frame}
 
 % ----------------------------------------------------------- Discussion
-\section{Discussion}
+\section{Discussion and Conclusion}
 
-\begin{frame}{What the model explains and what it does not}
+\begin{frame}{Discussion: what the numerics say, and what they do not}
   \begin{itemize}
-    \item \textbf{Explains (model level):} search-time scaling, distance-dependent activation, a similarity-like choice shift, and a timed trade-off between coherence and measurement.
-    \item \textbf{Does not show:} that the brain is quantum, or any fit to human data (none used).
-    \item Algorithmic advantage is a statement about walk steps on a given graph, not a biological claim.
-    \item Measurement helps only when it can end the search (detection).
-    \item \textbf{Limits:} small synthetic graphs (19-vertex semantic graph); $s$ chosen by grid search; projective measurement, not a Lindblad model; exponents from few sizes.
+    \item \textbf{Algorithm:} $T_q$ tracks $\sqrt{\HT}$; $\HTp\gg\HT$ needs a structured marked set; one torus size is consistent with the conjecture, but not a scaling test and not a test of the proved algorithm.
+    \item \textbf{Measurement:} helps finding only when it can end the search, and only at moderate deadlines.
+    \item \textbf{Cognition (model level):} distance-dependent activation and a similarity-like choice shift; no brain-is-quantum claim and no human data.
+    \item \textbf{Limits:} small graphs, $s$ by grid search, projective measurement (not Lindblad), exponents from few sizes, 19-vertex semantic graph.
   \end{itemize}
-  \note{The results are numerical and model-level. They do not show that human cognition is quantum, and no behavioral data are fitted. The main limitations are small synthetic graphs, a simplified projective measurement model, and exponents estimated from few sizes.}
+  \note{On the algorithm side, the numerics support the square-root law and show that the extended hitting time is large only for special arrangements. The torus point is one size, so it does not test scaling, and it does not test the proved fast-forwarding algorithm. Measurement helps finding only when it can end the search. The cognitive results are model-level, with no behavioral data fitted. Main limitations are small graphs, a simplified projective measurement model, and exponents from few sizes.}
 \end{frame}
-
-% ------------------------------------------------------------ Conclusion
-\section{Conclusion}
 
 \begin{frame}{Conclusion and take-home}
   \begin{itemize}
-    \item AGJK provides the search core; on our families, search time tracks $\sqrt{\HT}$.
-    \item Marked-set arrangement and measurement are the key knobs.
-    \item The predictions are testable and model-level; they make no biological claim.
-    \item Next: ConceptNet subgraphs and behavioral choice and response-time data.
+    \item AGJK numerics: search time tracks $\sqrt{\HT}$; marked-set arrangement and measurement are the key knobs.
+    \item Next (algorithm): simulate the torus at several sizes to test the conjecture.
+    \item Application: testable, model-level predictions; ConceptNet subgraphs and behavioral data next.
   \end{itemize}
-  \takeaway{Quantum walk search gives testable, model-level predictions for cognitive search; it is not evidence that the brain is quantum.}
-  \note{To summarize, AGJK gives the search core, and the marked-set arrangement and measurement rate are the knobs that matter. The predictions are testable in principle. The next steps are larger semantic networks and behavioral choice and response-time data.}
+  \takeaway{A numerical study of AGJK marked-vertex search, with a cognitive application layer; it is not evidence that the brain is quantum.}
+  \note{To summarize, the AGJK search time tracks the square root of the hitting time on our families, and the marked-set arrangement and measurement rate are the knobs that matter. The natural next algorithmic step is to simulate the torus at more sizes to test the conjecture. The cognitive predictions are testable in principle, with larger semantic networks and behavioral data as next steps.}
 \end{frame}
 
 \begin{frame}
@@ -324,7 +321,7 @@
     \cmidrule(lr){2-3}\cmidrule(l){4-6}
     Case & $p=0$ & $p=0.2$ & $p=0$ & $p=1$ (classical) & best $p$ (value) \\
     \midrule
-    Grid, single & 0.042 & 0.020 & 0.020 & 0.136 & 0.3 (0.159) \\
+    Grid, single & 0.042 & 0.020 & 0.021 & 0.136 & 0.3 (0.159) \\
     Grid, clustered & 0.156 & 0.103 & 0.055 & 0.326 & 0.2 (0.455) \\
     Toy, single & 0.038 & 0.037 & 0.039 & 0.261 & 1.0 (0.261) \\
     Toy, clustered & 0.178 & 0.200 & 0.158 & 0.342 & 0.3 (0.451) \\

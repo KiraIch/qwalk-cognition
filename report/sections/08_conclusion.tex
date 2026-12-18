@@ -1,27 +1,34 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-This project used the AGJK marked-vertex search algorithm as the QIS core of a
-process-level model of cognitive search. We implemented the Szegedy and
-interpolated walks, verified the $\widetilde O(\sqrt{\HT})$ scaling on four
-graph families and on small-world and scale-free graphs, and compared
-single, independent, and clustered targets. The main structural finding is that
-every sampled independent set is easier than every sampled clustered set, while clustered sets
-can be easier or harder than a single target. The large $\HT^+\gg\HT$ gap
-requires the adversarial periodic arrangement of AGJK; a moderate gap also
-appears for one independent set on a barbell graph. On the
-cognitive side, a toy semantic graph produced distance-dependent activation
-patterns, a multi-branch decision graph produced a similarity-like
-context effect (robust under the detection readout) under option coupling that the classical walk lacks, and a partial-measurement model showed
-that, beyond the shortest deadlines, an intermediate measurement rate that can
-stop the search finds clustered targets faster than both the pure quantum and
-the classical walk.
+This project is a numerical study of the AGJK marked-vertex search algorithm
+with a cognitive application layer. We implemented the Szegedy and
+interpolated walks, observed $T_q\sim\HT^{0.44\text{--}0.52}$, consistent with
+$O(\sqrt{\HT})$, on four graph families and on small-world and scale-free
+graphs (for the simple algorithm only; the proved one was not simulated), and compared single,
+independent, and clustered targets. The main structural finding is that every
+sampled independent set is easier than every sampled clustered set, while
+clustered sets can be easier or harder than a single target. The large
+$\HTp\gg\HT$ gap requires the adversarial periodic arrangement of AGJK; a
+moderate gap also appears for one independent set on a barbell graph. On the
+torus at $L=18$ the interpolated walk reaches $p_{\max}=0.978$ at
+$t=6\approx1.9\sqrt{\HT}$; at this size $\sqrt{\HT}$ and $\sqrt{\HTp}$ differ
+only by a factor $2.4$, so this single point is consistent with AGJK's
+conjecture but cannot separate the two scalings, and it does not establish a
+scaling. A partial-measurement model showed that, beyond the
+shortest deadlines, an intermediate measurement rate that can stop the search
+finds clustered targets faster than both the pure quantum and the classical
+walk. On the cognitive side, a multi-branch decision graph produced a
+similarity-like context effect under option coupling (robust under the
+detection readout) that the classical walk lacks, and a toy semantic graph
+produced distance-dependent activation patterns.
 
 The broader lesson is that the algorithmic structure of quantum walk search is
 a useful source of cognitive hypotheses. The marked-set structure, the
 extended hitting time, and the success curve are not merely complexity
 quantities; they define a process model with testable predictions. At the same
 time, the project is deliberately cautious: the results are numerical,
-model-level, and do not claim a biological quantum advantage. The next step is
-to test the same predictions on larger semantic networks and, eventually, on
-behavioral choice and response-time data.
+model-level, and do not claim a biological quantum advantage. The next steps
+are to probe the conjecture at more torus sizes and then to test the cognitive
+predictions on larger semantic networks and behavioral choice and response-time
+data.

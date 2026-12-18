@@ -7,7 +7,8 @@
 We use four synthetic graph families for the scaling experiments: complete
 graphs $K_N$, cycles $C_N$, two-dimensional grids $L\times L$, and hypercubes
 $Q_d$ with $N=2^d$. The multiple-target experiments add barbell graphs
-(two cliques joined by a path) and $N\times N$ torus graphs with the marked-set
+(two cliques $K_n$ joined by a path of $n$ vertices, so $N=3n$; ``barbell
+$n=16$'' has $N=48$) and $L\times L$ torus graphs ($N=L^2$ vertices) with the marked-set
 pattern used in the AGJK counterexample. The semantic experiment uses a
 hand-built $19$-vertex concept graph with animal, vehicle, and instrument
 communities, connected by the bridge concepts \texttt{bird} and
@@ -45,12 +46,12 @@ experiment matrix.
     ID & Graph / system & Marked set & Noise & Main metric \\
     \midrule
     E1 & $K_N$, $C_N$, grid, $Q_d$ & single & none & scaling of $T_q$ and $\HT$ \\
+    E6 & Watts--Strogatz, Barab\'asi--Albert & hub, peripheral & none & $T_q$ vs $\HT$, speedup \\
     E2 & grid, barbell & single / independent / clustered & none & $p_M(t)$, $\HT^+$ \\
     E2b & adversarial torus & AGJK pattern & none & $\HT^+/\HT$ \\
-    E3 & toy semantic graph & single target & none & activation, AUC \\
+    E5 & $6\times6$ grid, toy semantic & single, clustered & partial measurement & timed peak, detection by $T$ \\
     E4 & multi-branch graph & option terminals & none & choice prob., RT \\
-    E5 & grid, toy semantic & single, clustered & partial measurement & timed peak, detection by $T$ \\
-    E6 & Watts--Strogatz, Barab\'asi--Albert & hub, peripheral & none & $T_q$ vs $\HT$, speedup \\
+    E3 & toy semantic graph & single target & none & activation, AUC \\
     \bottomrule
   \end{tabular}
   \caption{Experiment matrix. Each row corresponds to a processed result file in
@@ -128,56 +129,6 @@ evaluated at $s=1-10^{-6}$ as a numerical proxy. Equation
 \eqref{eq:ht-plus} is used only for diagnostics; the search curves use the
 actual operator $W(s)$.
 
-\subsection{Semantic activation protocol}
-\label{sec:methods-semantic}
-
-For the semantic experiment we use a continuous-time quantum walk (CTQW) and a
-continuous-time random walk (CRW) from the same cue vertex. Let
-\begin{equation}
-  L_{\mathrm{sym}}=I-\mathrm{Deg}^{-1/2}A\,\mathrm{Deg}^{-1/2}
-\end{equation}
-be the symmetric normalized Laplacian, where $\mathrm{Deg}$ is the diagonal degree matrix of $A$, and
-$L_{\mathrm{rw}}=I-\mathrm{Deg}^{-1}A$ the random-walk generator. The two models are
-\begin{equation}
-  \lvert\psi(t)\rangle=e^{-iL_{\mathrm{sym}}t}\lvert c\rangle,
-  \qquad
-  \rho(t)=\rho(0)e^{-L_{\mathrm{rw}}t},
-  \label{eq:ctqw-crw}
-\end{equation}
-with $\rho(0)=\lvert c\rangle\langle c\rvert$ at the cue $c$. Time is reported
-in units of the spectral gap, $\tau=\Delta t$, so that both walks are
-compared at the same relaxation scale. The target activation is
-$p_T(t)=\lvert\langle T\vert\psi(t)\rangle\rvert^2$ for CTQW and
-$p_T(t)=\rho_T(t)$ for CRW. We record the peak activation, time of peak, area
-under the activation curve, entropy at the peak, half-peak coverage, and the
-expected graph distance from the cue at the peak.
-
-\subsection{Decision protocol}
-\label{sec:methods-decision}
-
-The decision graph has a central hub and one path per option. Each option
-$i$ corresponds to a terminal set $M_i=\{\text{terminal}_i\}$. To control
-similarity, matching depths of branches $i$ and $j$ are joined by an edge of
-weight $c$; $c=0$ gives independent branches and large $c$ makes the two
-options highly similar. The quantum model runs the interpolated walk $W(s)$
-with $s=0.9$ and initial state $\lvert\bar 0\rangle\lvert\text{hub}\rangle$.
-The classical model runs the same graph with all option terminals absorbing.
-For each model we compute the option probabilities $p_i(t)$ and the total
-decision probability $P_M(t)=\sum_i p_i(t)$, with $T_{\max}=400$. We compare
-four readouts. (i) \emph{First crossing}: choice
-probabilities are the normalized $p_i(t)$ at the first $t$ with
-$P_M(t)\ge0.5$, or at $\arg\max_tP_M(t)$ if the threshold is never reached.
-(ii) \emph{Random stopping}: $P_i\propto T_{\max}^{-1}\sum_{t=1}^{T_{\max}}p_i(t)$.
-(iii) \emph{Detection}: the measurement model of \cref{sec:methods-noise} with
-rate $p=0.2$, where a measurement landing on terminal $i$ ends the decision
-with choice $i$; $P_i$ is the probability of choice $i$ by $T_{\max}$
-(essentially one) and the decision time is the mean first-detection time.
-(iv) \emph{Classical}: absorption probabilities and mean absorption time of the
-classical walk. To test robustness we repeat every configuration for
-$\eta\in\{0,0.05,0.1,0.2\}$ and for ten independent draws in which every edge
-weight is multiplied by a factor uniform in $[0.8,1.2]$, and report the spread
-(max minus min) of the probability of the uncoupled option(s).
-
 \subsection{Partial-measurement protocol}
 \label{sec:methods-noise}
 
@@ -209,6 +160,57 @@ by $T$; $F_0$ equals the pure readout curve and $F_1(T)=\Pr[\sigma_M\le T]$ for
 the classical walk. We report $F_p(T)$ for $T\in\{20,40,80,120\}$ and the best
 rate $p^\ast(T)=\arg\max_pF_p(T)$.
 
+\subsection{Decision protocol}
+\label{sec:methods-decision}
+
+The decision graph has a central hub and one path per option. Each option
+$i$ corresponds to a terminal set $M_i=\{\text{terminal}_i\}$. To control
+similarity, matching depths of branches $i$ and $j$ are joined by an edge of
+weight $c$; $c=0$ gives independent branches and large $c$ makes the two
+options highly similar. The quantum model runs the interpolated walk $W(s)$
+with $s=0.9$ and initial state $\lvert\bar 0\rangle\lvert\text{hub}\rangle$.
+The classical model runs the same graph with all option terminals absorbing.
+For each model we compute the option probabilities $p_i(t)$ and the total
+decision probability $P_M(t)=\sum_i p_i(t)$, with $T_{\max}=400$. We compare
+four readouts. (i) \emph{First crossing}: choice
+probabilities are the normalized $p_i(t)$ at the first $t$ with
+$P_M(t)\ge0.5$, or at $\arg\max_tP_M(t)$ if the threshold is never reached.
+(ii) \emph{Random stopping}: $P_i\propto T_{\max}^{-1}\sum_{t=1}^{T_{\max}}p_i(t)$.
+(iii) \emph{Detection}: the measurement model of \cref{sec:methods-noise} with
+rate $p=0.2$, where a measurement landing on terminal $i$ ends the decision
+with choice $i$; $P_i$ is the probability of choice $i$ by $T_{\max}$
+(essentially one) and the decision time is the mean first-detection time.
+(iv) \emph{Classical}: absorption probabilities and mean absorption time of the
+classical walk. To test robustness we repeat every configuration for
+$\eta\in\{0,0.05,0.1,0.2\}$ and for ten independent draws in which every edge
+weight is multiplied by a factor uniform in $[0.8,1.2]$, and report the spread
+(max minus min) of the probability of the uncoupled option(s).
+
+\subsection{Semantic activation protocol}
+\label{sec:methods-semantic}
+
+For the semantic experiment we use a continuous-time quantum walk (CTQW) and a
+continuous-time random walk (CRW) from the same cue vertex. Let
+\begin{equation}
+  L_{\mathrm{sym}}=I-\mathrm{Deg}^{-1/2}A\,\mathrm{Deg}^{-1/2}
+\end{equation}
+be the symmetric normalized Laplacian, where $\mathrm{Deg}$ is the diagonal degree matrix of $A$, and
+$L_{\mathrm{rw}}=I-\mathrm{Deg}^{-1}A$ the random-walk generator. The two models are
+\begin{equation}
+  \lvert\psi(t)\rangle=e^{-iL_{\mathrm{sym}}t}\lvert c\rangle,
+  \qquad
+  \rho(t)=\rho(0)e^{-L_{\mathrm{rw}}t},
+  \label{eq:ctqw-crw}
+\end{equation}
+with $\rho(0)=\lvert c\rangle\langle c\rvert$ at the cue $c$. Time is reported
+in units of the Laplacian spectral gap $\Delta$ (the smallest positive
+eigenvalue of $L_{\mathrm{sym}}$), $\tau=\Delta t$, so that both walks share
+one time unit. The target activation is
+$p_T(t)=\lvert\langle T\vert\psi(t)\rangle\rvert^2$ for CTQW and
+$p_T(t)=\rho_T(t)$ for CRW. We record the peak activation, time of peak, area
+under the activation curve, entropy at the peak, half-peak coverage, and the
+expected graph distance from the cue at the peak.
+
 \subsection{Metrics and reproducibility}
 \label{sec:methods-reproducibility}
 
@@ -219,7 +221,7 @@ radius, choice probabilities, decision time, and the success probability at a
 fixed deadline. Scaling exponents are fitted by ordinary least squares in
 log--log coordinates.
 
-The implementation is in Python~3.12 with NumPy, SciPy, NetworkX, Matplotlib,
+The implementation is in Python~3.13 with NumPy, SciPy, NetworkX, Matplotlib,
 PyYAML, and pytest. The environment is created with the Miniforge file
 \texttt{code/environment.yml} (environment \texttt{qwalk-cognition}). All
 random choices use explicit seeds; the configuration files are

@@ -23,15 +23,17 @@ For computations we write it as
 \end{equation}
 with $p_M=\sum_{x\in M}\pi_x$. The linear system in \eqref{eq:background-ht}
 is small for the graphs in this paper and can be solved directly. Standard
-examples are $\HT=\Theta(N)$ on the complete graph, $\HT=\Theta(N^2)$ on the
-cycle, and $\HT=\Theta(N\log N)$ on the two-dimensional grid; the hypercube has
-$\HT=\Theta(N)$, and our data ($N=8$--$64$) give $\HT/N\approx1.15$--$1.34$.
+examples, writing $N=n$ for the number of vertices, are $\HT=\Theta(N)$ on
+the complete graph, $\HT=\Theta(N^2)$ on the cycle, and $\HT=\Theta(N\log N)$
+on the two-dimensional grid; the hypercube has $\HT=\Theta(N)$, and our data
+($N=8$--$64$) give $\HT/N\approx1.15$--$1.34$. Throughout, $N$ is the
+vertex count and $L$ is the side length of a grid or torus ($N=L^2$).
 
 \subsection{Szegedy walks and the detection--finding gap}
 \label{sec:background-szegedy}
 
-A Szegedy walk lifts a Markov chain to a unitary operator on two vertex
-registers. With the convention used by AGJK,
+A Szegedy walk \citep{szegedy2004} lifts a Markov chain to a unitary operator
+on two vertex registers. With the convention used by AGJK,
 \begin{equation}
   V(P)\lvert\bar0\rangle\lvert x\rangle
   =\sum_y\sqrt{P_{xy}}\lvert y,x\rangle,
@@ -49,29 +51,40 @@ discriminant matrix is
 For a reversible chain, $D=\mathrm{diag}(\pi)^{1/2}P\,\mathrm{diag}(\pi)^{-1/2}$,
 so $D$ and $P$ share their spectrum and $D$ is symmetric.
 
-Szegedy's search algorithm detects a marked vertex in
-$O(\sqrt{\HT})$ steps. Detection is not the same as finding: measuring the
-final state need not return a marked vertex. The gap is especially visible
-when there are multiple marked vertices. This is the starting point of AGJK.
+Szegedy's search algorithm \citep{szegedy2004} detects a marked vertex in
+$O(\sqrt{\HT})$ steps: it distinguishes the case where $M$ is empty from the
+case where it is not by a deviation of the walk from its starting state.
+Detection is not finding: measuring the final state need not return a marked
+vertex. Even for a single marked vertex on the $L\times L$ grid, where
+$\HT=O(L^2\log L)$, measuring the final state of Szegedy's algorithm returns
+the marked vertex with probability only $\Theta(1/\log L)$ \citep{agjk2019}.
+The gap is a structural property of the walk, not of the implementation, and it
+becomes harder to close when there are multiple marked vertices. This is the
+starting point of AGJK.
 
 \subsection{The AGJK algorithm and extended hitting time}
 \label{sec:background-agjk}
 
-AGJK introduce the absorbing walk $P'$ and the interpolated walk
+Interpolated walks go back to Krovi et al.\ \citep{krovi2016}, whose algorithm
+finds a marked vertex for a single marked vertex in $O(\sqrt{\HT})$ time and,
+for several, in $O(\sqrt{\HTp})$ time, where $\HTp$ is the extended hitting
+time \citep{krovi2016,agjk2019}. AGJK show that $\HTp$ can exceed $\HT$ by a large factor,
+so the earlier guarantee can be far from optimal, and give two algorithms.
+Both use the absorbing walk $P'$ and the interpolated walk
 $P(s)=(1-s)P+sP'$, which stays at a marked vertex with probability $s$ instead
-of moving. The corresponding quantum walk $W(s)$ uses an ancilla to record
-whether the current vertex is marked. AGJK define the extended hitting time
-$\HT^+$ through the eigenvalues and eigenvectors of the discriminant matrix
-$D(s)$; if there is a single marked vertex, $\HT^+=\HT$, but with multiple
-marked vertices $\HT^+$ can be much larger.
+of moving; the corresponding quantum walk $W(s)$ uses an ancilla that records
+whether the current vertex is marked. The extended hitting time $\HTp$ is
+defined through the eigenvalues and eigenvectors of the discriminant matrix
+$D(s)$ (\cref{sec:theory-ht}).
 
-Two algorithms are given. The simpler one runs $W(s)$ for $O(\sqrt{\HT})$
-steps and is supported by a numerical conjecture (Conjecture~3 in the paper):
-for some $s$ and $t=O(\sqrt{\HT})$, measuring the vertex register returns a
-marked vertex with constant probability. The proved algorithm combines the
-interpolated walk with quantum fast-forwarding and achieves
-$\widetilde O(\sqrt{\HT})$ time for any reversible Markov chain and any marked set
-\citep{agjk2019}. We implement and test the first algorithm numerically; we
+The simpler algorithm runs $W(s)$ for $O(\sqrt{\HT})$ steps and measures. It is
+supported only by a conjecture, based on numerical experiments in the paper
+(Conjecture~3): for a reversible ergodic chain with $p_M<0.5$, there exist $s$
+and $t=O(\sqrt{\HT})$ such that measuring the vertex register returns a marked
+vertex with probability $\Omega(1)$. The proved algorithm (Theorem~5) combines
+the interpolated walk with quantum fast-forwarding \citep{apers2018} and achieves
+$\widetilde O(\sqrt{\HT})$ time for any reversible Markov chain and any marked
+set \citep{agjk2019}. We implement and test the first algorithm numerically; we
 cite the second as the theoretical guarantee and do not re-prove it.
 
 \subsection{Quantum cognition and quantum walks}
@@ -126,5 +139,5 @@ for a cognitive process. Quantum-cognition papers use walks as evidence
 accumulators but rarely exploit the marked-set structure, the extended hitting
 time, or the difference between detection and finding. This paper treats the
 marked-vertex search problem as a process model and uses its structural
-quantities---$\HT$, $\HT^+$, the spectral gap, and the success curve---as the
+quantities---$\HT$, $\HT^+$, the Laplacian spectral gap $\Delta$, and the success curve---as the
 bridge between the two literatures.
