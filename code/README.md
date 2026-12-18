@@ -5,7 +5,7 @@ Code for the EE5105 final project:
 > Quantum Walk Search for Marked Vertices as a Model of Cognitive Search:
 > From Semantic Memory Retrieval to Multi-Alternative Decision Making
 
-The implementation follows `../ROADMAP.md`. The QIS core is the
+The QIS core is the
 Ambainis–Gilyén–Jeffery–Kokainis (AGJK) algorithm for finding marked vertices
 with a quantum walk; the cognitive layer maps marked vertices to target
 memories or decision alternatives on semantic and decision graphs.
