@@ -23,3 +23,15 @@ venv/
 *.vrb
 
 slides/slides.pdf
+
+# Local-only working files
+MASTER_PLAN.md
+ROADMAP.md
+Explain.md
+Explain_v2.md
+Result.md
+weekly_log.md
+Tentative/
+guide/
+*.pptx
+Speaker_Script.*
